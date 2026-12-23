@@ -31,7 +31,7 @@ struct OnboardingWelcomeView: View {
                         .accessibilityAddTraits(.isHeader)
                         .padding(.top, 24)
 
-                    Text(text("You can now enjoy your music in Luma Music."))
+                    Text(text("You can now enjoy your music in ANTI MUSIC."))
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)

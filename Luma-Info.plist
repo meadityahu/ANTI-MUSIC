@@ -35,7 +35,7 @@
 		<string>app.luma.cache.maintenance</string>
 	</array>
 	<key>CFBundleGetInfoString</key>
-	<string>Luma $(MARKETING_VERSION) ($(CURRENT_PROJECT_VERSION)), © 2026 Kyumin</string>
+	<string>ANTI MUSIC $(MARKETING_VERSION) ($(CURRENT_PROJECT_VERSION)), based on Luma © 2026 Kyumin</string>
 	<key>LumaBuildIdentifier</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LumaAppGroupIdentifier</key>

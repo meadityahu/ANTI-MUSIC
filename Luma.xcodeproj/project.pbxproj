@@ -607,7 +607,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LumaWatch-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma (Beta)";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKApplication = YES;
@@ -645,7 +645,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "LumaWatch-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma (Beta)";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKApplication = YES;
@@ -831,7 +831,7 @@
 				"EXECUTABLE_NAME[sdk=iphonesimulator*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Luma-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma (Beta)";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Luma needs to access your camera to take pictures for playlist artworks";
@@ -905,7 +905,7 @@
 				"EXECUTABLE_NAME[sdk=iphonesimulator*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Luma-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma (Beta)";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Luma needs to access your camera to take pictures for playlist artworks";
@@ -1066,7 +1066,7 @@
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LumaWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma Widgets";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC Widgets";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Kyumin";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1109,7 +1109,7 @@
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LumaWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Luma Widgets";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC Widgets";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Kyumin";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (

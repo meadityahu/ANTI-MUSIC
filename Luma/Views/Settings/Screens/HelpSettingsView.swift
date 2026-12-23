@@ -17,7 +17,7 @@ struct HelpSettingsView: View {
 
     private var feedbackBody: String {
         let template = String(
-            localized: "## What were you trying to do?\n\n\n## What happened?\n\n\n## Steps to Reproduce\n1. \n2. \n3. \n\n## Environment\n- Luma Music: %@\n- Device / OS: \n- Audio format: \n\n> Diagnostic logs and the server address are not attached automatically. Review and attach them yourself if needed.",
+            localized: "## What were you trying to do?\n\n\n## What happened?\n\n\n## Steps to Reproduce\n1. \n2. \n3. \n\n## Environment\n- ANTI MUSIC: %@\n- Device / OS: \n- Audio format: \n\n> Diagnostic logs and the server address are not attached automatically. Review and attach them yourself if needed.",
             bundle: AppUILanguage.localizationBundle,
             locale: AppUILanguage.locale
         )
@@ -27,13 +27,13 @@ struct HelpSettingsView: View {
     var body: some View {
         Form {
             Section {
-                SettingsActionRow("GitHub에서 보기", subtitle: "Luma Music 소스와 릴리스") {
+                SettingsActionRow("GitHub에서 보기", subtitle: "ANTI MUSIC 소스와 릴리스") {
                     ExternalLinkOpener.openTrusted(LumaURLs.repository)
                 }
                 SettingsActionRow("피드백 보내기", subtitle: "버그, 기능 제안, UI·재생 문제") {
                     ExternalLinkOpener.openTrusted(
                         LumaURLs.newIssue(
-                            title: "[Feedback] Luma Music \(version)",
+                            title: "[Feedback] ANTI MUSIC \(version)",
                             body: feedbackBody
                         )
                     )
