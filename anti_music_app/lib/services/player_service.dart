@@ -1,4 +1,4 @@
-// ANTI MUSIC — Cross-platform Navidrome/OpenSubsonic music client
+// ANTI MUSIC — Cross-platform music client
 // Licensed under the Mozilla Public License 2.0.
 // See LICENSE file in the project root for full license information.
 
@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import 'demo_catalog.dart';
+import 'local_library_service.dart';
 import 'storage_service.dart';
 import 'subsonic_client.dart';
 
@@ -20,6 +21,10 @@ class PlayerService extends ChangeNotifier {
   ServerConfig? _serverConfig;
   SubsonicClient? _client;
   AppSettings _settings;
+
+  List<String> _localFolders = [];
+  List<String> _localFiles = [];
+  List<Track> _localTracks = [];
 
   List<Track> _queue = [];
   int _currentIndex = -1;
@@ -45,22 +50,33 @@ class PlayerService extends ChangeNotifier {
     AppSettings? initialSettings,
   })  : _serverConfig = initialServer,
         _settings = initialSettings ?? const AppSettings() {
-    if (initialServer != null && !initialServer.useDemoMode) {
+    _localFolders = List.of(storage.loadLocalFolders());
+    _localFiles = List.of(storage.loadLocalFiles());
+    _starredIds.addAll(storage.loadLocalStarred());
+
+    if (initialServer != null &&
+        !initialServer.useDemoMode &&
+        !initialServer.useLocalMode) {
       _client = SubsonicClient(initialServer);
     }
     _bindAudioStreams();
     unawaited(_audioPlayer.setVolume(_volume));
 
-    // Seed demo queue quietly if running in demo mode
     if (initialServer?.useDemoMode ?? false) {
-      final tracks = DemoCatalog.allTracks;
-      _queue = List.of(tracks);
-      _currentIndex = 0;
-      _duration = Duration(seconds: tracks.first.durationSeconds);
-      _lyrics = DemoCatalog.lyricsFor(tracks.first);
-      for (final t in tracks) {
-        if (t.isStarred) _starredIds.add(t.id);
-      }
+      _seedDemoQueue();
+    } else if (initialServer?.useLocalMode ?? false) {
+      unawaited(reloadLocalLibrary());
+    }
+  }
+
+  void _seedDemoQueue() {
+    final tracks = DemoCatalog.allTracks;
+    _queue = List.of(tracks);
+    _currentIndex = 0;
+    _duration = Duration(seconds: tracks.first.durationSeconds);
+    _lyrics = DemoCatalog.lyricsFor(tracks.first);
+    for (final t in tracks) {
+      if (t.isStarred) _starredIds.add(t.id);
     }
   }
 
@@ -84,6 +100,14 @@ class PlayerService extends ChangeNotifier {
       if (isDemoMode) return;
       if (dur > Duration.zero) {
         _duration = dur;
+        // Backfill local track duration once decoded by the audio engine
+        final cur = currentTrack;
+        if (cur != null && cur.isLocal && cur.durationSeconds == 0) {
+          final updated = cur.copyWith(durationSeconds: dur.inSeconds);
+          _queue[_currentIndex] = updated;
+          final idx = _localTracks.indexWhere((t) => t.id == cur.id);
+          if (idx >= 0) _localTracks[idx] = updated;
+        }
         notifyListeners();
       }
     }));
@@ -98,7 +122,12 @@ class PlayerService extends ChangeNotifier {
   SubsonicClient? get client => _client;
   AppSettings get settings => _settings;
   bool get isDemoMode => _serverConfig?.useDemoMode ?? false;
+  bool get isLocalMode => _serverConfig?.useLocalMode ?? false;
   bool get hasServer => _serverConfig?.isConfigured ?? false;
+
+  List<String> get localFolders => List.unmodifiable(_localFolders);
+  List<String> get localFiles => List.unmodifiable(_localFiles);
+  List<Track> get localTracks => List.unmodifiable(_localTracks);
 
   List<Track> get queue => List.unmodifiable(_queue);
   int get currentIndex => _currentIndex;
@@ -128,27 +157,22 @@ class PlayerService extends ChangeNotifier {
     await _audioPlayer.stop();
     _client?.dispose();
     _serverConfig = config;
-    _client = config.useDemoMode ? null : SubsonicClient(config);
+    _client = (config.useDemoMode || config.useLocalMode)
+        ? null
+        : SubsonicClient(config);
     await storage.saveServerConfig(config);
     _errorMessage = null;
     _position = Duration.zero;
     _isPlaying = false;
-    _starredIds.clear();
+    _queue = [];
+    _currentIndex = -1;
+    _duration = Duration.zero;
+    _lyrics = [];
 
     if (config.useDemoMode) {
-      final tracks = DemoCatalog.allTracks;
-      _queue = List.of(tracks);
-      _currentIndex = 0;
-      _duration = Duration(seconds: tracks.first.durationSeconds);
-      _lyrics = DemoCatalog.lyricsFor(tracks.first);
-      for (final t in tracks) {
-        if (t.isStarred) _starredIds.add(t.id);
-      }
-    } else {
-      _queue = [];
-      _currentIndex = -1;
-      _duration = Duration.zero;
-      _lyrics = [];
+      _seedDemoQueue();
+    } else if (config.useLocalMode) {
+      await reloadLocalLibrary();
     }
     notifyListeners();
   }
@@ -165,8 +189,63 @@ class PlayerService extends ChangeNotifier {
     _position = Duration.zero;
     _duration = Duration.zero;
     _lyrics = [];
-    _starredIds.clear();
     await storage.clearServerConfig();
+    notifyListeners();
+  }
+
+  // Local Music management
+  Future<void> reloadLocalLibrary() async {
+    _localTracks = await LocalLibraryService.loadTracks(
+      folders: _localFolders,
+      files: _localFiles,
+      starredIds: _starredIds,
+    );
+    notifyListeners();
+  }
+
+  Future<int> addLocalFiles(List<String> paths) async {
+    var added = 0;
+    for (final path in paths) {
+      if (path.isNotEmpty &&
+          LocalLibraryService.isSupportedAudioFile(path) &&
+          !_localFiles.contains(path)) {
+        _localFiles.add(path);
+        added += 1;
+      }
+    }
+    await storage.saveLocalFiles(_localFiles);
+    await reloadLocalLibrary();
+    return added;
+  }
+
+  Future<void> addLocalFolder(String folderPath) async {
+    if (folderPath.isEmpty || _localFolders.contains(folderPath)) return;
+    _localFolders.add(folderPath);
+    await storage.saveLocalFolders(_localFolders);
+    await reloadLocalLibrary();
+  }
+
+  Future<void> removeLocalFolder(String folderPath) async {
+    _localFolders.remove(folderPath);
+    await storage.saveLocalFolders(_localFolders);
+    await reloadLocalLibrary();
+  }
+
+  Future<void> clearLocalLibrary() async {
+    _localFolders.clear();
+    _localFiles.clear();
+    _localTracks = [];
+    if (currentTrack?.isLocal ?? false) {
+      await _audioPlayer.stop();
+      _queue = [];
+      _currentIndex = -1;
+      _isPlaying = false;
+      _position = Duration.zero;
+      _duration = Duration.zero;
+      _lyrics = [];
+    }
+    await storage.saveLocalFolders(_localFolders);
+    await storage.saveLocalFiles(_localFiles);
     notifyListeners();
   }
 
@@ -174,6 +253,11 @@ class PlayerService extends ChangeNotifier {
     _settings = updated;
     await storage.saveSettings(updated);
     notifyListeners();
+  }
+
+  Future<void> pauseForExternalPlayback() async {
+    if (!_isPlaying) return;
+    await togglePlayPause();
   }
 
   Future<void> playQueue(
@@ -235,14 +319,37 @@ class PlayerService extends ChangeNotifier {
     if (track == null) return;
     _errorMessage = null;
     _position = Duration.zero;
-    _duration = Duration(seconds: track.durationSeconds > 0 ? track.durationSeconds : 180);
+    _duration = Duration(
+      seconds: track.durationSeconds > 0 ? track.durationSeconds : 0,
+    );
     _lyrics = [];
     notifyListeners();
 
     unawaited(_loadLyrics(track));
 
+    if (track.isLocal) {
+      _stopDemoTimer();
+      _isBuffering = true;
+      notifyListeners();
+      try {
+        await _audioPlayer.stop();
+        await _audioPlayer.play(DeviceFileSource(track.localPath!));
+        _isPlaying = true;
+      } catch (e) {
+        _errorMessage = 'Could not play local file: $e';
+        _isPlaying = false;
+      } finally {
+        _isBuffering = false;
+        notifyListeners();
+      }
+      return;
+    }
+
     if (isDemoMode) {
       _isBuffering = false;
+      _duration = Duration(
+        seconds: track.durationSeconds > 0 ? track.durationSeconds : 180,
+      );
       _isPlaying = true;
       _startDemoTimer();
       notifyListeners();
@@ -273,12 +380,29 @@ class PlayerService extends ChangeNotifier {
   Future<void> _loadLyrics(Track track) async {
     _loadingLyrics = true;
     notifyListeners();
+
+    if (track.isLocal) {
+      final sidecar =
+          await LocalLibraryService.readSidecarLyrics(track.localPath!);
+      List<LyricLine> result = sidecar;
+      if (result.isEmpty && _settings.enableOnlineLyrics) {
+        result = await SubsonicClient.fetchOnlineLyrics(track);
+      }
+      if (currentTrack?.id == track.id) {
+        _lyrics = result;
+        _loadingLyrics = false;
+        notifyListeners();
+      }
+      return;
+    }
+
     if (isDemoMode) {
       _lyrics = DemoCatalog.lyricsFor(track);
       _loadingLyrics = false;
       notifyListeners();
       return;
     }
+
     final client = _client;
     if (client == null) {
       _loadingLyrics = false;
@@ -297,8 +421,9 @@ class PlayerService extends ChangeNotifier {
   }
 
   Future<void> togglePlayPause() async {
-    if (currentTrack == null) return;
-    if (isDemoMode) {
+    final track = currentTrack;
+    if (track == null) return;
+    if (isDemoMode && !track.isLocal) {
       _isPlaying = !_isPlaying;
       if (_isPlaying) {
         _startDemoTimer();
@@ -323,10 +448,12 @@ class PlayerService extends ChangeNotifier {
   Future<void> seek(Duration target) async {
     final clamped = target < Duration.zero
         ? Duration.zero
-        : (target > _duration && _duration > Duration.zero ? _duration : target);
+        : (target > _duration && _duration > Duration.zero
+            ? _duration
+            : target);
     _position = clamped;
     notifyListeners();
-    if (!isDemoMode) {
+    if (!(isDemoMode && !(currentTrack?.isLocal ?? false))) {
       await _audioPlayer.seek(clamped);
     }
   }
@@ -399,7 +526,7 @@ class PlayerService extends ChangeNotifier {
   Future<void> _handleTrackComplete() async {
     if (_repeatMode == PlaybackRepeatMode.one) {
       await seek(Duration.zero);
-      if (isDemoMode) {
+      if (isDemoMode && !(currentTrack?.isLocal ?? false)) {
         _isPlaying = true;
         _startDemoTimer();
       } else {
@@ -418,11 +545,16 @@ class PlayerService extends ChangeNotifier {
       _starredIds.add(track.id);
     }
     notifyListeners();
+
+    if (track.isLocal || isLocalMode) {
+      await storage.saveLocalStarred(_starredIds);
+      return;
+    }
+
     if (!isDemoMode && _client != null) {
       try {
         await _client!.setStarred(track.id, !currently);
       } catch (_) {
-        // Revert on error
         if (currently) {
           _starredIds.add(track.id);
         } else {

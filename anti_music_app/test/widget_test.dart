@@ -1,8 +1,9 @@
-// ANTI MUSIC — Cross-platform Navidrome/OpenSubsonic music client
+// ANTI MUSIC — Cross-platform music client
 // Licensed under the Mozilla Public License 2.0.
 // See LICENSE file in the project root for full license information.
 
 import 'package:anti_music/models/models.dart';
+import 'package:anti_music/services/local_library_service.dart';
 import 'package:anti_music/services/subsonic_client.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -47,5 +48,39 @@ void main() {
     );
     expect(cfg.normalizedUrl, 'https://music.example.com');
     expect(cfg.isConfigured, isTrue);
+  });
+
+  test('LocalLibraryService parses track number, artist, title, and album', () {
+    final track = LocalLibraryService.parseTrackFromPath(
+      '/music/Midnight Glass/01 - Nova Echo - Neon Horizon.flac',
+    );
+    expect(track.isLocal, isTrue);
+    expect(track.trackNumber, 1);
+    expect(track.artist, 'Nova Echo');
+    expect(track.title, 'Neon Horizon');
+    expect(track.album, 'Midnight Glass');
+    expect(track.suffix, 'flac');
+    expect(track.qualityBadge, 'FLAC Local');
+  });
+
+  test('YouTubeEntry.extractVideoId supports watch, music, youtu.be, shorts, and raw IDs', () {
+    expect(
+      YouTubeEntry.extractVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ'),
+      'dQw4w9WgXcQ',
+    );
+    expect(
+      YouTubeEntry.extractVideoId('https://music.youtube.com/watch?v=dQw4w9WgXcQ&list=RD'),
+      'dQw4w9WgXcQ',
+    );
+    expect(
+      YouTubeEntry.extractVideoId('https://youtu.be/dQw4w9WgXcQ?t=12'),
+      'dQw4w9WgXcQ',
+    );
+    expect(
+      YouTubeEntry.extractVideoId('https://www.youtube.com/shorts/dQw4w9WgXcQ'),
+      'dQw4w9WgXcQ',
+    );
+    expect(YouTubeEntry.extractVideoId('dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+    expect(YouTubeEntry.extractVideoId('https://example.com/nope'), isNull);
   });
 }

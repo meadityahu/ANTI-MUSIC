@@ -272,35 +272,40 @@ class SubsonicClient {
 
     // 3. Optional LRCLIB synced lyrics lookup
     if (allowOnlineFallback) {
-      try {
-        final uri = Uri.parse('https://lrclib.net/api/get').replace(
-          queryParameters: {
-            'track_name': track.title,
-            'artist_name': track.artist,
-            'album_name': track.album,
-            if (track.durationSeconds > 0)
-              'duration': '${track.durationSeconds}',
-          },
-        );
-        final res = await _http.get(uri, headers: {
-          'User-Agent': 'ANTI-MUSIC/1.0 (cross-platform music client)',
-        }).timeout(const Duration(seconds: 6));
-        if (res.statusCode == 200) {
-          final json = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
-          final synced = json['syncedLyrics'] as String?;
-          if (synced != null && synced.trim().isNotEmpty) {
-            return parseLrc(synced);
-          }
-          final plain = json['plainLyrics'] as String?;
-          if (plain != null && plain.trim().isNotEmpty) {
-            return parseLrc(plain);
-          }
-        }
-      } catch (_) {
-        // Ignore network errors for optional lyrics
-      }
+      return fetchOnlineLyrics(track);
     }
 
+    return const [];
+  }
+
+  static Future<List<LyricLine>> fetchOnlineLyrics(Track track) async {
+    try {
+      final uri = Uri.parse('https://lrclib.net/api/get').replace(
+        queryParameters: {
+          'track_name': track.title,
+          'artist_name': track.artist,
+          'album_name': track.album,
+          if (track.durationSeconds > 0) 'duration': '${track.durationSeconds}',
+        },
+      );
+      final res = await http.get(uri, headers: {
+        'User-Agent': 'ANTI-MUSIC/1.0 (cross-platform music client)',
+      }).timeout(const Duration(seconds: 6));
+      if (res.statusCode == 200) {
+        final json =
+            jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+        final synced = json['syncedLyrics'] as String?;
+        if (synced != null && synced.trim().isNotEmpty) {
+          return parseLrc(synced);
+        }
+        final plain = json['plainLyrics'] as String?;
+        if (plain != null && plain.trim().isNotEmpty) {
+          return parseLrc(plain);
+        }
+      }
+    } catch (_) {
+      // Ignore network errors for optional lyrics
+    }
     return const [];
   }
 

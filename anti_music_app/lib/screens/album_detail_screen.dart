@@ -43,6 +43,13 @@ class _AlbumDetailScreenState extends State<AlbumDetailScreen> {
       });
       return;
     }
+    if (widget.player.isLocalMode || widget.player.client == null) {
+      setState(() {
+        _loaded = widget.album;
+        _loading = false;
+      });
+      return;
+    }
     try {
       final fetched = await widget.player.client!.getAlbum(widget.album.id);
       if (mounted) {

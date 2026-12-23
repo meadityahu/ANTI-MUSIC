@@ -1,4 +1,4 @@
-// ANTI MUSIC — Cross-platform Navidrome/OpenSubsonic music client
+// ANTI MUSIC — Cross-platform music client
 // Licensed under the Mozilla Public License 2.0.
 // See LICENSE file in the project root for full license information.
 
@@ -9,16 +9,19 @@ class ServerConfig {
   final String username;
   final String password;
   final bool useDemoMode;
+  final bool useLocalMode;
 
   const ServerConfig({
     required this.url,
     required this.username,
     required this.password,
     this.useDemoMode = false,
+    this.useLocalMode = false,
   });
 
   bool get isConfigured =>
       useDemoMode ||
+      useLocalMode ||
       (url.trim().isNotEmpty &&
           username.trim().isNotEmpty &&
           password.isNotEmpty);
@@ -41,6 +44,7 @@ class ServerConfig {
         'username': username,
         'password': password,
         'useDemoMode': useDemoMode,
+        'useLocalMode': useLocalMode,
       };
 
   factory ServerConfig.fromJson(Map<String, dynamic> json) => ServerConfig(
@@ -48,6 +52,7 @@ class ServerConfig {
         username: (json['username'] as String?) ?? '',
         password: (json['password'] as String?) ?? '',
         useDemoMode: (json['useDemoMode'] as bool?) ?? false,
+        useLocalMode: (json['useLocalMode'] as bool?) ?? false,
       );
 
   static const demo = ServerConfig(
@@ -55,6 +60,13 @@ class ServerConfig {
     username: 'demo',
     password: '',
     useDemoMode: true,
+  );
+
+  static const local = ServerConfig(
+    url: '',
+    username: 'local',
+    password: '',
+    useLocalMode: true,
   );
 }
 
@@ -74,6 +86,7 @@ class Track {
   final int? bitDepth;
   final int? samplingRate;
   final String? coverArtId;
+  final String? localPath;
   final bool isStarred;
   final List<Color> palette;
 
@@ -93,9 +106,12 @@ class Track {
     this.bitDepth,
     this.samplingRate,
     this.coverArtId,
+    this.localPath,
     this.isStarred = false,
     this.palette = const [Color(0xFFFA2D48), Color(0xFF4C1D95), Color(0xFF0F172A)],
   });
+
+  bool get isLocal => localPath != null && localPath!.isNotEmpty;
 
   bool get isLossless {
     final ext = (suffix ?? '').toLowerCase();
@@ -115,16 +131,18 @@ class Track {
         );
         return '$ext $bitDepth-bit/${khz}kHz';
       }
-      return '$ext Lossless';
+      return isLocal ? '$ext Local' : '$ext Lossless';
     }
     if (bitRate != null && bitRate! > 0) {
       return '${(suffix ?? 'AAC').toUpperCase()} ${bitRate}kbps';
     }
-    return (suffix ?? 'AUDIO').toUpperCase();
+    final ext = (suffix ?? 'AUDIO').toUpperCase();
+    return isLocal ? '$ext Local' : ext;
   }
 
   Track copyWith({
     bool? isStarred,
+    int? durationSeconds,
     List<Color>? palette,
   }) =>
       Track(
@@ -134,7 +152,7 @@ class Track {
         album: album,
         albumId: albumId,
         artistId: artistId,
-        durationSeconds: durationSeconds,
+        durationSeconds: durationSeconds ?? this.durationSeconds,
         trackNumber: trackNumber,
         year: year,
         genre: genre,
@@ -143,6 +161,7 @@ class Track {
         bitDepth: bitDepth,
         samplingRate: samplingRate,
         coverArtId: coverArtId,
+        localPath: localPath,
         isStarred: isStarred ?? this.isStarred,
         palette: palette ?? this.palette,
       );
@@ -232,6 +251,78 @@ class LyricLine {
     this.translation,
     this.words = const [],
   });
+}
+
+class YouTubeEntry {
+  final String videoId;
+  final String title;
+  final String author;
+  final String thumbnailUrl;
+
+  const YouTubeEntry({
+    required this.videoId,
+    required this.title,
+    required this.author,
+    required this.thumbnailUrl,
+  });
+
+  String get watchUrl => 'https://www.youtube.com/watch?v=$videoId';
+  String get musicUrl => 'https://music.youtube.com/watch?v=$videoId';
+  String get embedUrl =>
+      'https://www.youtube-nocookie.com/embed/$videoId?autoplay=1&rel=0';
+
+  Map<String, dynamic> toJson() => {
+        'videoId': videoId,
+        'title': title,
+        'author': author,
+        'thumbnailUrl': thumbnailUrl,
+      };
+
+  factory YouTubeEntry.fromJson(Map<String, dynamic> json) {
+    final id = (json['videoId'] as String?) ?? '';
+    return YouTubeEntry(
+      videoId: id,
+      title: (json['title'] as String?) ?? 'YouTube Video',
+      author: (json['author'] as String?) ?? 'YouTube',
+      thumbnailUrl: (json['thumbnailUrl'] as String?) ??
+          'https://i.ytimg.com/vi/$id/hqdefault.jpg',
+    );
+  }
+
+  /// Extracts an 11-character YouTube video ID from common URL formats or a raw ID.
+  static String? extractVideoId(String rawInput) {
+    final input = rawInput.trim();
+    if (input.isEmpty) return null;
+
+    final rawId = RegExp(r'^[A-Za-z0-9_-]{11}$');
+    if (rawId.hasMatch(input)) return input;
+
+    final uri = Uri.tryParse(input);
+    if (uri != null) {
+      final host = uri.host.toLowerCase();
+      if (host.contains('youtu.be')) {
+        final seg = uri.pathSegments.isNotEmpty ? uri.pathSegments.first : '';
+        if (rawId.hasMatch(seg)) return seg;
+      }
+      if (host.contains('youtube.com') ||
+          host.contains('youtube-nocookie.com')) {
+        final v = uri.queryParameters['v'];
+        if (v != null && rawId.hasMatch(v)) return v;
+        final segs = uri.pathSegments;
+        for (final marker in ['embed', 'shorts', 'live', 'v']) {
+          final i = segs.indexOf(marker);
+          if (i >= 0 && i + 1 < segs.length && rawId.hasMatch(segs[i + 1])) {
+            return segs[i + 1];
+          }
+        }
+      }
+    }
+
+    final fallback = RegExp(
+      r'(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{11})',
+    ).firstMatch(input);
+    return fallback?.group(1);
+  }
 }
 
 enum PlaybackRepeatMode { off, all, one }

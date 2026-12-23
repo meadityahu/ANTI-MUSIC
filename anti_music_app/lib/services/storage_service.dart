@@ -1,4 +1,4 @@
-// ANTI MUSIC — Cross-platform Navidrome/OpenSubsonic music client
+// ANTI MUSIC — Cross-platform music client
 // Licensed under the Mozilla Public License 2.0.
 // See LICENSE file in the project root for full license information.
 
@@ -14,6 +14,10 @@ class StorageService {
   static const _keyShowLossless = 'anti_music.show_lossless';
   static const _keyOnlineLyrics = 'anti_music.online_lyrics';
   static const _keyCrossfade = 'anti_music.crossfade';
+  static const _keyLocalFolders = 'anti_music.local_folders';
+  static const _keyLocalFiles = 'anti_music.local_files';
+  static const _keyLocalStarred = 'anti_music.local_starred';
+  static const _keyYouTubeEntries = 'anti_music.youtube_entries';
 
   final SharedPreferences _prefs;
 
@@ -42,11 +46,49 @@ class StorageService {
     await _prefs.remove(_keyServer);
   }
 
+  List<String> loadLocalFolders() =>
+      _prefs.getStringList(_keyLocalFolders) ?? const [];
+
+  Future<void> saveLocalFolders(List<String> folders) =>
+      _prefs.setStringList(_keyLocalFolders, folders);
+
+  List<String> loadLocalFiles() =>
+      _prefs.getStringList(_keyLocalFiles) ?? const [];
+
+  Future<void> saveLocalFiles(List<String> files) =>
+      _prefs.setStringList(_keyLocalFiles, files);
+
+  Set<String> loadLocalStarred() =>
+      (_prefs.getStringList(_keyLocalStarred) ?? const []).toSet();
+
+  Future<void> saveLocalStarred(Set<String> ids) =>
+      _prefs.setStringList(_keyLocalStarred, ids.toList());
+
+  List<YouTubeEntry> loadYouTubeEntries() {
+    final raw = _prefs.getString(_keyYouTubeEntries);
+    if (raw == null || raw.isEmpty) return const [];
+    try {
+      final list = jsonDecode(raw) as List<dynamic>;
+      return list
+          .map((e) => YouTubeEntry.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> saveYouTubeEntries(List<YouTubeEntry> entries) =>
+      _prefs.setString(
+        _keyYouTubeEntries,
+        jsonEncode(entries.map((e) => e.toJson()).toList()),
+      );
+
   AppSettings loadSettings() {
     final qualityIndex = _prefs.getInt(_keyQuality) ?? 0;
-    final quality = (qualityIndex >= 0 && qualityIndex < AudioQuality.values.length)
-        ? AudioQuality.values[qualityIndex]
-        : AudioQuality.lossless;
+    final quality =
+        (qualityIndex >= 0 && qualityIndex < AudioQuality.values.length)
+            ? AudioQuality.values[qualityIndex]
+            : AudioQuality.lossless;
     return AppSettings(
       quality: quality,
       reduceMotion: _prefs.getBool(_keyReduceMotion) ?? false,

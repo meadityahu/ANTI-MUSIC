@@ -20,11 +20,13 @@
 
 ## Android & Windows App Features (`anti_music_app/`)
 
+- **Local Music mode (no server required):** Pick `.mp3`, `.flac`, `.m4a`, `.wav`, `.aac`, `.ogg`, `.opus`, or `.wma` files (and entire folders on Windows) directly from your device. Optional sibling `.lrc` files and LRCLIB lookup provide synced lyrics automatically.
+- **Official YouTube Embed tab:** Paste any YouTube or YouTube Music link to save and play it via YouTube's official IFrame embed player (in-app on Android, browser embed launch on Windows).
 - **Adaptive layout:** Left sidebar navigation + bottom desktop player dock with volume slider on **Windows**, bottom navigation bar + floating glass mini-player on **Android**.
 - **Living artwork backdrop:** Smoothly drifting radial gradient canvas derived from each album's palette, with a **Reduce Motion** toggle.
-- **Synchronized lyrics:** OpenSubsonic structured lyrics, classic Subsonic LRC lyrics, and optional **LRCLIB** fallback with tap-to-seek, auto-scrolling, and word-by-word highlight.
-- **Full Navidrome / OpenSubsonic API support:** Salted MD5 auth (`t` + `s`), Home (`Newest`, `Rediscover`, `Quick Picks`), Library (`Albums`, `Artists`, `Playlists`, `Favorites`), live `search3`, streaming quality selector, and lossless format badges (`FLAC 24-bit/96kHz`).
-- **Demo Library built in:** Launch and preview the full UI, playback controls, queue, and timed lyrics immediately without setting up a server first.
+- **Synchronized lyrics:** Local `.lrc` sidecars, OpenSubsonic structured lyrics, classic Subsonic LRC lyrics, and optional **LRCLIB** fallback with tap-to-seek, auto-scrolling, and word-by-word highlight.
+- **Optional Navidrome / OpenSubsonic API support:** Salted MD5 auth (`t` + `s`), Home (`Newest`, `Rediscover`, `Quick Picks`), Library (`Albums`, `Artists`, `Playlists`, `Favorites`), live `search3`, streaming quality selector, and lossless format badges (`FLAC 24-bit/96kHz`).
+- **Demo Library built in:** Launch and preview the full UI, playback controls, queue, and timed lyrics immediately.
 
 ### Build Locally
 
