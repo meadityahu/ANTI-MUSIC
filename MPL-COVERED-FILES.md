@@ -1,3 +1,5 @@
+> **Rename note (ANTI MUSIC):** Files and folders originally prefixed with `Luma` were renamed to `Anti` (for example, `Luma/` → `Anti/` and `Luma.xcodeproj` → `Anti.xcodeproj`). Original historical filenames are preserved below for MPL-2.0 provenance traceability.
+
 # MPL-2.0 covered files
 
 Generated on 2026-12-13 from the file headers; section A regenerated and moved paths corrected on 2026-12-15. This is an engineering inventory, not legal advice. **Counsel** should confirm it before any distribution that is not MPL-2.0 compliant.

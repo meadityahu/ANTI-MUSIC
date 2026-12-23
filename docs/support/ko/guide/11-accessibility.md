@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (빌드 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [accessibility-in-luma-music, lyrics, play-music]
+related: [accessibility-in-anti-music, lyrics, play-music]
 ---
 
 Luma Music은 iOS의 손쉬운 사용 설정을 따릅니다.
@@ -37,6 +37,6 @@ iOS 설정에서 음악 햅틱을 켠 뒤 **설정 → 음악 → 오디오 → 
 
 ## 더 알아보기
 
-- [손쉬운 사용 기능](../accessibility-in-luma-music.md)
+- [손쉬운 사용 기능](../accessibility-in-anti-music.md)
 - [가사 보기](../lyrics.md)
 - [음악 재생하기](../play-music.md)

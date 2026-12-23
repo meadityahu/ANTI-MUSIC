@@ -1,4 +1,4 @@
-<!-- redirect: accessibility-in-luma-music -->
+<!-- redirect: accessibility-in-anti-music -->
 # 이동한 문서
 
-이 문서는 [손쉬운 사용 기능](accessibility-in-luma-music.md)으로 이동했습니다.
+이 문서는 [손쉬운 사용 기능](accessibility-in-anti-music.md)으로 이동했습니다.

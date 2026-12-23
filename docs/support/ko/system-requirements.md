@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (빌드 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [about-luma-music, install-and-update, supported-servers]
+related: [about-anti-music, install-and-update, supported-servers]
 ---
 
 Luma Music은 iPhone과 iPad에서 동작하며, 직접 운영하는 음악 서버가 있어야 음악을 재생할 수 있습니다. 아래 조건을 확인한 뒤 설치합니다.
@@ -71,5 +71,5 @@ App Store와 TestFlight에서는 아직 설치할 수 없습니다. IPA 파일�
 ## 더 알아보기
 
 - [Luma Music 설치 및 업데이트하기](install-and-update.md)
-- [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-luma-music.md)
+- [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-anti-music.md)
 - [지원되는 음악 서버에 관하여](supported-servers.md)

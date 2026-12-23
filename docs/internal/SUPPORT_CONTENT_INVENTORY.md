@@ -26,9 +26,9 @@ status: internal
 
 | ID | slug | 범주 | 유형 | 한국어 제목 | English title | 상태 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| SU-1001 | `about-luma-music` | 시작하기 | concept | Luma Music에 관하여 | About Luma Music | published |
+| SU-1001 | `about-anti-music` | 시작하기 | concept | Luma Music에 관하여 | About Luma Music | published |
 | SU-1003 | `install-and-update` | 시작하기 | task | Luma Music 설치 및 업데이트하기 | Install and update Luma Music | published |
-| SU-1004 | `set-up-luma-music` | 시작하기 | task | iPhone 또는 iPad에서 Luma Music 설정하기 | Set up Luma Music on iPhone or iPad | published |
+| SU-1004 | `set-up-anti-music` | 시작하기 | task | iPhone 또는 iPad에서 Luma Music 설정하기 | Set up Luma Music on iPhone or iPad | published |
 | SU-1002 | `system-requirements` | 시작하기 | reference | Luma Music의 시스템 요구 사항 | System requirements for Luma Music | published |
 | SU-2002 | `add-a-server` | 계정 및 서버 | task | Luma Music에 서버 추가하기 | Add a server to Luma Music | published |
 | SU-2004 | `change-server-settings` | 계정 및 서버 | task | 서버 설정 변경 및 로그아웃하기 | Change server settings or sign out | published |
@@ -59,7 +59,7 @@ status: internal
 | SU-9001 | `privacy` | 개인정보 및 외부 서비스 | concept | Luma Music 및 개인정보 보호 | Privacy and Luma Music | published |
 | SU-A001 | `siri-and-shortcuts` | Siri 및 위젯 | task | Siri 및 단축어 사용하기 | Use Siri and Shortcuts | published |
 | SU-A002 | `widgets` | Siri 및 위젯 | task | Luma 위젯 사용하기 | Use Luma widgets | published |
-| SU-9004 | `accessibility-in-luma-music` | 손쉬운 사용 | reference | 손쉬운 사용 기능 | Accessibility features | published |
+| SU-9004 | `accessibility-in-anti-music` | 손쉬운 사용 | reference | 손쉬운 사용 기능 | Accessibility features | published |
 | TS-1008 | `airplay-problems` | 문제 해결 | troubleshooting | AirPlay를 사용할 수 없는 경우 | If you can't use AirPlay | published |
 | TS-1010 | `app-stability` | 문제 해결 | troubleshooting | Luma Music이 예기치 않게 종료되거나 반응하지 않는 경우 | If Luma Music quits unexpectedly or stops responding | published |
 | TS-1009 | `artwork-problems` | 문제 해결 | troubleshooting | 앨범 사진이 표시되지 않는 경우 | If album artwork doesn't appear | published |
@@ -111,8 +111,8 @@ status: internal
 | 몰입형 아트워크·움직이는 배경·커버 색상 | 출시됨 | `SettingsView`, `DominantColorExtractor` |
 | 다운로드·자동 다운로드·백그라운드 전송 | 출시됨 | `DownloadService`, `LumaBackgroundDownloads` |
 | 저장 공간 화면·캐시 한도 | 출시됨 | `StorageManagementView` (기본 2GB) |
-| Siri·단축어·Spotlight 색인 | 출시됨 | `Luma/Siri/Intents/*`, `NativeSpotlightWriter` |
-| 위젯 4종 | 출시됨 | `LumaWidgets/*` |
+| Siri·단축어·Spotlight 색인 | 출시됨 | `Anti/Siri/Intents/*`, `NativeSpotlightWriter` |
+| 위젯 4종 | 출시됨 | `AntiWidgets/*` |
 | Live Activity | 출시됨 (보관함 준비 전용) | `LibraryPreparationLiveActivityController` |
 | ListenBrainz | 출시됨 | `Services/ListenBrainz/*` |
 | 외부 메타데이터 보강 | 출시됨 | `MusicBrainzCatalogService`, `ExternalDescriptionService` |

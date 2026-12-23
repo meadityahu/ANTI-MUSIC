@@ -10,7 +10,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-PROJECT="${ROOT}/Luma.xcodeproj"
+PROJECT="${ROOT}/Anti.xcodeproj"
 SCHEME="Luma"
 CONFIGURATION="Debug"
 DERIVED="${ROOT}/.cloud-test/DerivedData"
@@ -74,7 +74,7 @@ echo "Test Lab EOL: 2027-09-30 (migration to Developer Device Platform planned)"
 if [[ $EXECUTE == 0 && $BUILD_ONLY == 0 ]]; then
   echo
   echo "DRY RUN. Commands that would run:"
-  echo "  xcodebuild build-for-testing -project Luma.xcodeproj -scheme Luma -destination 'generic/platform=iOS' -derivedDataPath $DERIVED"
+  echo "  xcodebuild build-for-testing -project Anti.xcodeproj -scheme Luma -destination 'generic/platform=iOS' -derivedDataPath $DERIVED"
   echo "  ditto -c -k --sequesterRsrc $DERIVED/Build/Products $ROOT/.cloud-test/LumaTests.zip"
   echo "  gcloud firebase test ios run --project $PROJECT_ID --test $ROOT/.cloud-test/LumaTests.zip --device model=$MODEL${VERSION:+,version=$VERSION} --timeout $TIMEOUT"
   echo

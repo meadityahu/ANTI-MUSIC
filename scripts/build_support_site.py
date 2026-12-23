@@ -139,14 +139,14 @@ REPO = "https://github.com/GimGyumin/Luma-Music"
 # Retired URLs -> current slug (same language).
 REDIRECTS = {
     # Legacy slugs from the November 2026 support center, mapped to current articles.
-    "getting-started": "set-up-luma-music",
+    "getting-started": "set-up-anti-music",
     "install": "install-and-update",
     "servers": "supported-servers",
     "playback": "play-music",
     "library-artwork": "use-your-library",
     "siri-widgets": "siri-and-shortcuts",
     "troubleshooting": "report-a-problem",
-    "accessibility": "accessibility-in-luma-music",
+    "accessibility": "accessibility-in-anti-music",
 }
 
 

@@ -11,7 +11,7 @@ Queue edits validate and mutate shared UI state in a single MainActor turn.
 Luma is a native SwiftUI client for Subsonic / OpenSubsonic servers. This
 repository ships the **iPhone/iPad app**, its widget extension and App Intents.
 macOS is a separate **Luma-Mac** project (planned for 2027) and is not built by
-`Luma.xcodeproj` here. This document is the map: which layer owns what, how a
+`Anti.xcodeproj` here. This document is the map: which layer owns what, how a
 tap becomes audio, and where the known debt lives. It is kept in sync with the
 code — update it in the same commit as any structural change.
 
@@ -24,15 +24,15 @@ The toolchain baseline is Xcode 27+ / iOS 27 SDK, Swift 5 language mode, with
 
 | Layer | Path | Owns |
 |-------|------|------|
-| **App** | `Luma/App` | `AppContainer` (composition root), `LumaApp`, commands, notifications, logout. `AppContainer+LibraryActions` holds the pin and favorite actions, with their haptics and toasts, that every page, row and menu shares |
-| **Views** | `Luma/Views` | SwiftUI only: `Browse`, `Main` (player, home, search), `Settings`, `Onboarding`, `Platform` (iOS/iPadOS specific), `Wrapped`, lyrics views |
-| **ViewModels** | `Luma/ViewModels` | `@Observable` view models, screen state, paging, and formatting. Pages that load everything in one request (albums, artists, playlists, favorites) share the generic `LibraryPageModel` |
-| **Observable state** | `Luma/ObservableState` | Long-lived shared state: `PlayerState`, `ServerState`, `CacheSettings`, `StreamingSettings`, `AppleMusicSettings`, `CrossfadeSettings`, `ReplayGainSettings` |
-| **Services** | `Luma/Services` | One folder per domain: `Playback` (engines, policies, `Player/` for `PlayerService`, `NowPlaying/`), `Downloads`, `Library`, `Artwork`, `Cache`, `Lyrics` (`Translation/`), `Stats`, `Server`, `Sharing`, `Watch`, `App`, and the integrations (`AppleMusic`, `Jellyfin`, `ListenBrainz`, `MusicBrainz`, `Spotify`, `Recommendations`, `QuickConnect`). Contracts live in `Protocols`. There is no catch-all `Implementations` folder: put a new service in its domain |
-| **Diagnostics** | `Luma/Services/Diagnostics` | Consent-gated `DiagnosticsService`, fixed `PerformanceTrace` names, no-op/local/Firebase adapters, playback telemetry |
-| **Models** | `Luma/Models` | `Domain` (value types), `Persistence` (SwiftData), `Integrations`, `Navigation`, `Wrapped`, `Recommendations` |
-| **Design system** | `Luma/DesignSystem` | Tokens (color/spacing/type/animation) and shared components — see its `README.md` |
-| **Utilities** | `Luma/Utilities` | Grouped helpers: `Lyrics` (timeline, karaoke, pronunciation, `Motion/`), `Artwork`, `Storage` (bounded caches, staged writes, local audio files), `Boot`, `Diagnostics` (performance governor, log export), `Formatting`, plus platform shims. `Utilities/PlatformImage.swift` stays at this path: the widget target lists it by path in `project.pbxproj` |
+| **App** | `Anti/App` | `AppContainer` (composition root), `LumaApp`, commands, notifications, logout. `AppContainer+LibraryActions` holds the pin and favorite actions, with their haptics and toasts, that every page, row and menu shares |
+| **Views** | `Anti/Views` | SwiftUI only: `Browse`, `Main` (player, home, search), `Settings`, `Onboarding`, `Platform` (iOS/iPadOS specific), `Wrapped`, lyrics views |
+| **ViewModels** | `Anti/ViewModels` | `@Observable` view models, screen state, paging, and formatting. Pages that load everything in one request (albums, artists, playlists, favorites) share the generic `LibraryPageModel` |
+| **Observable state** | `Anti/ObservableState` | Long-lived shared state: `PlayerState`, `ServerState`, `CacheSettings`, `StreamingSettings`, `AppleMusicSettings`, `CrossfadeSettings`, `ReplayGainSettings` |
+| **Services** | `Anti/Services` | One folder per domain: `Playback` (engines, policies, `Player/` for `PlayerService`, `NowPlaying/`), `Downloads`, `Library`, `Artwork`, `Cache`, `Lyrics` (`Translation/`), `Stats`, `Server`, `Sharing`, `Watch`, `App`, and the integrations (`AppleMusic`, `Jellyfin`, `ListenBrainz`, `MusicBrainz`, `Spotify`, `Recommendations`, `QuickConnect`). Contracts live in `Protocols`. There is no catch-all `Implementations` folder: put a new service in its domain |
+| **Diagnostics** | `Anti/Services/Diagnostics` | Consent-gated `DiagnosticsService`, fixed `PerformanceTrace` names, no-op/local/Firebase adapters, playback telemetry |
+| **Models** | `Anti/Models` | `Domain` (value types), `Persistence` (SwiftData), `Integrations`, `Navigation`, `Wrapped`, `Recommendations` |
+| **Design system** | `Anti/DesignSystem` | Tokens (color/spacing/type/animation) and shared components — see its `README.md` |
+| **Utilities** | `Anti/Utilities` | Grouped helpers: `Lyrics` (timeline, karaoke, pronunciation, `Motion/`), `Artwork`, `Storage` (bounded caches, staged writes, local audio files), `Boot`, `Diagnostics` (performance governor, log export), `Formatting`, plus platform shims. `Utilities/PlatformImage.swift` stays at this path: the widget target lists it by path in `project.pbxproj` |
 
 Views never reach a service directly: `AppContainer` is injected through the
 SwiftUI environment and view models are constructed from it.
@@ -83,7 +83,7 @@ carried in the fragment and a button to the server. The page is deployed by copy
 
 ## Dependency injection
 
-`AppContainer` (`Luma/App/AppContainer.swift`) is the composition root for the app.
+`AppContainer` (`Anti/App/AppContainer.swift`) is the composition root for the app.
 It wires:
 
 - shared `@Observable` state (`PlayerState`, `ServerState`, settings objects);
@@ -135,7 +135,7 @@ Diagnostics privacy.
    `WidgetSyncService`, `StatsService`, ListenBrainz).
 
 Audio quality labels (`AudioQualityKind` in
-`Luma/Models/Domain/AudioQualityInfo.swift`) are derived from server metadata
+`Anti/Models/Domain/AudioQualityInfo.swift`) are derived from server metadata
 and shown on albums, in the player and in the song info sheet: `dolbyAtmos`,
 `dolby(codec:channels:)`, `multichannel(channels:codec:)`, `hiResLossless`,
 `lossless`. Dolby and multichannel badges stay visible even when the request
@@ -216,7 +216,7 @@ LyricsService.chooseSource(embedded:embeddedSettled:external:externalSettled:ser
 - A losing lookup is discarded when the decision is made; the task group is cancelled on
   return, so nothing keeps running for a surface that already moved on.
 - The decision is pure, so every branch is unit-tested without a network
-  (`LumaTests/Lyrics/LyricsSourceRaceTests.swift`).
+  (`AntiTests/Lyrics/LyricsSourceRaceTests.swift`).
 
 ## Network cost
 
@@ -507,9 +507,9 @@ Wiring requirements, easy to miss:
 
 | Piece | Where |
 |---|---|
-| `NSSupportsLiveActivities` + `…FrequentUpdates` | `Luma-Info.plist` (app target) |
-| `ActivityConfiguration` | `LumaWidgets/LibraryPreparation/`, registered in `LumaWidgetsBundle` |
-| Shared attributes visible to the extension | `Luma/Shared/LibraryPreparationActivity.swift` — the app folder is a synchronized group, but the extension needs an explicit entry in `PBXFileSystemSynchronizedBuildFileExceptionSet` in `project.pbxproj` |
+| `NSSupportsLiveActivities` + `…FrequentUpdates` | `Anti-Info.plist` (app target) |
+| `ActivityConfiguration` | `AntiWidgets/LibraryPreparation/`, registered in `LumaWidgetsBundle` |
+| Shared attributes visible to the extension | `Anti/Shared/LibraryPreparationActivity.swift` — the app folder is a synchronized group, but the extension needs an explicit entry in `PBXFileSystemSynchronizedBuildFileExceptionSet` in `project.pbxproj` |
 
 **Background continuation.** `BGProcessingTask` `app.luma.library.preparation` is registered in
 `LumaApp` and submitted when a pass starts (`requestBackgroundContinuation` injected into
@@ -573,11 +573,11 @@ receives the password: it keeps a salted token in its Keychain.
 
 | Side | Code | Role |
 |---|---|---|
-| Both | `Luma/Shared/Watch/WatchLink.swift` | Request, reply and state types. Compiled into both targets through a membership exception in `project.pbxproj`, with `RepeatMode.swift` and `MusicPlaceholderArtwork.swift` |
+| Both | `Anti/Shared/Watch/WatchLink.swift` | Request, reply and state types. Compiled into both targets through a membership exception in `project.pbxproj`, with `RepeatMode.swift` and `MusicPlaceholderArtwork.swift` |
 | iPhone | `Services/Watch/WatchRemoteHandler` | Turns a request into `PlayerService`, `LibraryService`, `RadioService` and favorites calls. Holds no playback state |
 | iPhone | `Services/Watch/PhoneWatchConnection` | `WCSession` delegate, owned and activated by `LumaAppDelegate`; `AppContainer.connectWatch` attaches the services. Pushes the state when `PlayerState`, favorites or the audio route change, never for elapsed time alone |
 | iPhone | `App/AppContainer+Watch` | Wiring, the cover JPEG (UIKit stays out of `Services`) and the output route's name |
-| Watch | `LumaWatch/Model`, `LumaWatch/Views` | `WatchStore` mirrors the last report; screens follow Music and Now Playing on Apple Watch |
+| Watch | `AntiWatch/Model`, `AntiWatch/Views` | `WatchStore` mirrors the last report; screens follow Music and Now Playing on Apple Watch |
 | Watch | `Model/StandaloneTransport`, `Model/WatchServer` | Asks the iPhone first and the music server when the iPhone is out of reach |
 | Watch | `Model/WatchPlayer`, `Model/WatchDownloads` | `AVQueuePlayer` on a long-form audio session; background downloads for offline play |
 | Both | `Shared/Watch/WatchStreamSigner`, `WatchLocalQueue`, `WatchDownloadIndex` | Stream addresses, the watch queue and what is saved, as pure types the iPhone test bundle covers |
@@ -632,7 +632,7 @@ Not included: complications, and live radio on the watch itself.
 ## Settings
 
 `SettingsView` is the in-app hub (계정 / 재생 / 콘텐츠 / 앱), with detail screens in
-`Luma/Views/Settings/Screens`. Preferences live in `ObservableState` objects
+`Anti/Views/Settings/Screens`. Preferences live in `ObservableState` objects
 that persist to `UserDefaults` (`luma.streaming.*`, `luma.cache.format`, …);
 credentials live only in the Keychain. Retired preference values are migrated on
 launch (`CacheFormat.migrateLegacyStoredValues`) instead of being silently dropped.
@@ -645,18 +645,18 @@ screen, drifted from it, and the bundle was already excluded from the target.
 User-facing strings go through `Localizable.xcstrings` and `AppUILanguage`, which
 resolves a locale-specific bundle at runtime so language changes apply without a
 relaunch. Count strings use `LumaCountLabel` rather than English pluralisation
-(`"3 songs"` + `"s"` breaks Korean). `LumaTests/System/AppLocalizationTests.swift`
+(`"3 songs"` + `"s"` breaks Korean). `AntiTests/System/AppLocalizationTests.swift`
 guards coverage and formatting.
 
 ## Platform surfaces
 
 | Surface | Location | Notes |
 |---------|----------|-------|
-| iOS/iPadOS app | `Luma/Views/Platform/iOS` | Full player, lyrics surface, share sheet |
+| iOS/iPadOS app | `Anti/Views/Platform/iOS` | Full player, lyrics surface, share sheet |
 | macOS | **Luma-Mac (separate project)** | Not built or tested in this repository |
-| Widgets | `LumaWidgets` | Shares `Luma/Shared/SharedNowPlayingState.swift` |
-| App Intents / Siri | `Luma/Siri` | Entities, intents, mappings, `SiriBridge` |
-| Now Playing (iOS 27) | `Luma/Services/Playback/LumaMediaSessionController.swift` | `MediaSessionRepresentable` bridge |
+| Widgets | `LumaWidgets` | Shares `Anti/Shared/SharedNowPlayingState.swift` |
+| App Intents / Siri | `Anti/Siri` | Entities, intents, mappings, `SiriBridge` |
+| Now Playing (iOS 27) | `Anti/Services/Playback/LumaMediaSessionController.swift` | `MediaSessionRepresentable` bridge |
 
 ## Testing
 
@@ -666,7 +666,7 @@ runs on an **iOS Simulator** destination (see `.github/workflows/ci.yml`):
 
 ```sh
 SIMULATOR_UDID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
-xcodebuild test -project Luma.xcodeproj -scheme LumaTests \
+xcodebuild test -project Anti.xcodeproj -scheme LumaTests \
   -destination "platform=iOS Simulator,id=${SIMULATOR_UDID}" \
   CODE_SIGNING_ALLOWED=NO
 ```
@@ -682,7 +682,7 @@ behavioural coverage is expected at the unit level, where the seams (protocols
 Every adaptive decision funnels through one value:
 `LumaPerformance` (lock-free façade) → `PerformanceBudget` → `PerformanceGovernor`.
 
-- **`PerformanceGovernor`** (`Luma/Utilities/Diagnostics/PerformanceGovernor.swift`, MainActor,
+- **`PerformanceGovernor`** (`Anti/Utilities/Diagnostics/PerformanceGovernor.swift`, MainActor,
   `@Observable`) is the only type that reads system state: thermal state, Low Power Mode, memory
   warnings, the Reduce Motion setting, and the scene phase pushed from `LumaApp`. It latches
   thermal **recovery** through `ThermalHysteresis` — degrade instantly, restore only after 20 s of
@@ -692,7 +692,7 @@ Every adaptive decision funnels through one value:
   scalars and derives every knob: decorative motion, beat visuals, Liquid Glass chrome, heavy
   artwork analysis, prefetch batch size + pacing, mesh frame interval, beat publish interval, and
   lyrics tick rate. Because it is pure, the whole policy is unit-tested
-  (`LumaTests/System/PerformanceBudgetTests.swift`).
+  (`AntiTests/System/PerformanceBudgetTests.swift`).
 - **Readers**: views read `governor.budget` inside `body` (Observation re-renders them on change);
   services, view models and the **audio render thread** read the statics on `LumaPerformance`
   (one atomic byte holds all six policy inputs; no lock, actor hop, or `ProcessInfo`
@@ -784,5 +784,5 @@ Each extraction is one commit: introduce the collaborator, move
 the section, keep `PlayerServiceProtocol` unchanged, and verify on a device
 (gapless transition, crossfade, interruption, session restore, Dolby playback)
 before merging. The first seam is already taken: `AudioStreamingDelegate` moved to
-`Luma/Services/Playback/AudioStreamingDelegate.swift`, because it is the only
+`Anti/Services/Playback/AudioStreamingDelegate.swift`, because it is the only
 type in the file with zero access to actor-private state.

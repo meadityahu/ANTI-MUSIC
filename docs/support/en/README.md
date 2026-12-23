@@ -10,10 +10,10 @@ Answers for using Luma Music, organized into feature guides, settings, and troub
 
 | Article | What it covers |
 | :--- | :--- |
-| [About Luma Music](about-luma-music.md) | What Luma Music does, what it doesn't do, and which music servers it works with. |
+| [About Luma Music](about-anti-music.md) | What Luma Music does, what it doesn't do, and which music servers it works with. |
 | [System requirements for Luma Music](system-requirements.md) | The device, operating system, server, and network conditions Luma Music needs. |
 | [Install and update Luma Music](install-and-update.md) | Install the IPA from GitHub Releases, and add the source to keep it updated. |
-| [Set up Luma Music on iPhone or iPad](set-up-luma-music.md) | Choose a language, connect a server, set up the cache and covers, and play your first song. |
+| [Set up Luma Music on iPhone or iPad](set-up-anti-music.md) | Choose a language, connect a server, set up the cache and covers, and play your first song. |
 
 ## Accounts and servers
 

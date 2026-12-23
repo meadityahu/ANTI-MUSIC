@@ -1,7 +1,7 @@
 # Dependency Licenses
 
 Pins come from
-`Luma.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+`Anti.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
 Licenses were read from the actual checkouts in
 `build/EvalDerivedData/SourcePackages/checkouts`. Linkage was checked against
 the target `packageProductDependencies` and the release binary's symbols.
@@ -11,7 +11,7 @@ Updated on 2026-12-08.
 
 | Project | Source | Version / revision | License | Purpose | Notice duty | Distribution compatibility | Notes / risk |
 |---|---|---|---|---|---|---|---|
-| AudioStreaming (modified) | github.com/dimitris-c/AudioStreaming | 1.4.5 / e28a74b7 | MIT | Streaming decode, PCM mixing | Include copyright + license | All channels | Luma patches in `Packages/AudioStreaming/LUMA_PATCHES.md`. Upstream file headers carry Xcode boilerplate "All rights reserved"; the MIT LICENSE governs. |
+| AudioStreaming (modified) | github.com/dimitris-c/AudioStreaming | 1.4.5 / e28a74b7 | MIT | Streaming decode, PCM mixing | Include copyright + license | All channels | Luma patches in `Packages/AudioStreaming/ANTI_PATCHES.md`. Upstream file headers carry Xcode boilerplate "All rights reserved"; the MIT LICENSE governs. |
 | SwiftSonic | github.com/MathieuDubart/swiftsonic | local copy, CHANGELOG 0.9.0 (2026-07-17); imported in this repository by commit 982857c3a (2026-10-01); upstream git revision cannot be established (no VCS metadata in the copy) | MIT | Subsonic/OpenSubsonic client | Include notice | All | Upstream revision unknown. |
 | libogg (binary) | github.com/sbooth/ogg-binary-xcframework | 0.1.2 / c0e822e1 | BSD-3-Clause (Xiph.Org) | Ogg container | Notice in binary distributions | All | Third-party-built binary; rebuild from source if supply-chain policy requires it. |
 | libvorbis 1.3.7 (binary) | github.com/sbooth/vorbis-binary-xcframework | 0.1.2 / 842020ea | BSD-3-Clause (Xiph.Org) | Vorbis decode | Notice | All | Same as libogg. |
@@ -38,7 +38,7 @@ The proprietary binaries carry Google's terms of service.
 
 | Data | License | Notes |
 |---|---|---|
-| CMU Pronouncing Dictionary (`Luma/Resources/Pronunciation/cmudict.txt`) | BSD-2-Clause-style (CMU) | `cmudict.dict` from github.com/cmusphinx/cmudict at 0f8072f8 (2024-12-17), byte-identical (git blob 2c041174). |
+| CMU Pronouncing Dictionary (`Anti/Resources/Pronunciation/cmudict.txt`) | BSD-2-Clause-style (CMU) | `cmudict.dict` from github.com/cmusphinx/cmudict at 0f8072f8 (2024-12-17), byte-identical (git blob 2c041174). |
 
 ## Removed in this overhaul
 

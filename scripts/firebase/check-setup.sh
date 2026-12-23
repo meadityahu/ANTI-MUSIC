@@ -18,7 +18,7 @@ fail() { echo "FAIL  $1"; FAIL=1; }
 warn() { echo "WARN  $1"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
-PLIST="${ROOT}/Luma/GoogleService-Info.plist"
+PLIST="${ROOT}/Anti/GoogleService-Info.plist"
 if [[ -f "$PLIST" ]]; then
   pass "GoogleService-Info.plist is present (ignored by git)"
   BUNDLE_ID="$(plutil -extract BUNDLE_ID raw -o - "$PLIST" 2>/dev/null || true)"
@@ -31,7 +31,7 @@ if [[ -f "$PLIST" ]]; then
     || fail "GOOGLE_APP_ID is missing or a placeholder"
   [[ -n "$PROJECT_ID" ]] && pass "PROJECT_ID is present" || fail "PROJECT_ID is missing"
   [[ -n "$API_KEY" ]] && pass "API_KEY is present" || fail "API_KEY is missing"
-  if git -C "$ROOT" ls-files --error-unmatch "Luma/GoogleService-Info.plist" >/dev/null 2>&1; then
+  if git -C "$ROOT" ls-files --error-unmatch "Anti/GoogleService-Info.plist" >/dev/null 2>&1; then
     warn "GoogleService-Info.plist is tracked by git; keep it per environment"
   else
     pass "GoogleService-Info.plist is not tracked by git"
@@ -40,7 +40,7 @@ else
   warn "GoogleService-Info.plist is absent — the app and tests use the No-op/local diagnostics path"
 fi
 
-INFO="${ROOT}/Luma-Info.plist"
+INFO="${ROOT}/Anti-Info.plist"
 for key in FirebaseCrashlyticsCollectionEnabled firebase_performance_collection_enabled firebase_performance_instrumentation_enabled FirebaseAppDelegateProxyEnabled; do
   value="$(plutil -extract "$key" raw -o - "$INFO" 2>/dev/null || true)"
   if [[ "$key" == "FirebaseAppDelegateProxyEnabled" ]]; then
@@ -52,7 +52,7 @@ for key in FirebaseCrashlyticsCollectionEnabled firebase_performance_collection_
   fi
 done
 
-if grep -q 'firebase-ios-sdk' "${ROOT}/Luma.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved" 2>/dev/null; then
+if grep -q 'firebase-ios-sdk' "${ROOT}/Anti.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved" 2>/dev/null; then
   pass "Firebase SPM package is resolved"
 else
   fail "Firebase SPM package is not resolved"

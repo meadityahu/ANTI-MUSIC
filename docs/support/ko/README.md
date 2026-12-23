@@ -10,10 +10,10 @@ Luma Music 사용에 필요한 답을 기능별 안내, 설정 방법, 문제 �
 
 | 문서 | 내용 |
 | :--- | :--- |
-| [Luma Music에 관하여](about-luma-music.md) | Luma Music이 무엇을 하고 무엇을 하지 않는지, 어떤 서버와 함께 쓰는 앱인지 설명합니다. |
+| [Luma Music에 관하여](about-anti-music.md) | Luma Music이 무엇을 하고 무엇을 하지 않는지, 어떤 서버와 함께 쓰는 앱인지 설명합니다. |
 | [Luma Music의 시스템 요구 사항](system-requirements.md) | Luma Music을 설치하고 사용하는 데 필요한 기기, 운영 체제, 서버, 네트워크 조건입니다. |
 | [Luma Music 설치 및 업데이트하기](install-and-update.md) | GitHub Releases에서 IPA를 설치하고, 소스를 추가해 새 빌드로 업데이트하는 방법입니다. |
-| [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-luma-music.md) | 앱을 처음 열었을 때 언어, 서버, 캐시, 앨범 커버를 설정하고 첫 곡을 재생하기까지의 순서입니다. |
+| [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-anti-music.md) | 앱을 처음 열었을 때 언어, 서버, 캐시, 앨범 커버를 설정하고 첫 곡을 재생하기까지의 순서입니다. |
 
 ## 계정 및 서버
 

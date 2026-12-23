@@ -32,7 +32,7 @@ if [[ "${CODE_SIGNING_ALLOWED:-YES}" == "NO" && "${LUMA_CRASHLYTICS_UPLOAD:-0}" 
 fi
 
 BUILT_PLIST="${TARGET_BUILD_DIR:-}/${UNLOCALIZED_RESOURCES_FOLDER_PATH:-}/GoogleService-Info.plist"
-SOURCE_PLIST="${SRCROOT:-}/Luma/GoogleService-Info.plist"
+SOURCE_PLIST="${SRCROOT:-}/Anti/GoogleService-Info.plist"
 if [[ ! -f "$BUILT_PLIST" && ! -f "$SOURCE_PLIST" ]]; then
   echo "note: Crashlytics dSYM upload skipped — GoogleService-Info.plist is not present"
   exit 0

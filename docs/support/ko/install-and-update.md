@@ -11,7 +11,7 @@ os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
 popular: true
-related: [system-requirements, set-up-luma-music, report-a-problem]
+related: [system-requirements, set-up-anti-music, report-a-problem]
 ---
 
 Luma Music은 GitHub Releases의 IPA 파일로 배포됩니다. 한 번 설치한 뒤에는 설치 도구에 소스를 추가해 두면 새 빌드를 더 간단히 받을 수 있습니다.
@@ -79,6 +79,6 @@ Luma Music은 GitHub Releases의 IPA 파일로 배포됩니다. 한 번 설치�
 
 ## 더 알아보기
 
-- [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-luma-music.md)
+- [iPhone 또는 iPad에서 Luma Music 설정하기](set-up-anti-music.md)
 - [지원되는 음악 서버에 관하여](supported-servers.md)
 - [Luma Music에 문제 보고하기](report-a-problem.md)

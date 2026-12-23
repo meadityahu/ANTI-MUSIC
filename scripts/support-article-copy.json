@@ -1,9 +1,9 @@
 {
-  "about-luma-music": [
+  "about-anti-music": [
     "Luma Music으로 내 음악 서버의 보관함을 iPhone과 iPad에서 즐길 수 있습니다. 앱을 사용하기 전에 필요한 사항과 주요 기능을 알아봅니다.",
     "Luma Music lets you enjoy the library on your own music server on iPhone and iPad. Learn what you need to get started and what the app can do."
   ],
-  "accessibility-in-luma-music": [
+  "accessibility-in-anti-music": [
     "VoiceOver, 텍스트 크기, 동작 줄이기 등 Luma Music에서 사용할 수 있는 손쉬운 사용 기능을 알아봅니다.",
     "Learn about VoiceOver, text size, Reduce Motion, and other accessibility features in Luma Music."
   ],
@@ -147,7 +147,7 @@
     "Luma Music에서 보관함의 곡, 앨범 및 아티스트를 검색하는 방법을 알아봅니다.",
     "Learn how to search your Luma Music library for songs, albums, and artists."
   ],
-  "set-up-luma-music": [
+  "set-up-anti-music": [
     "처음 실행하는 Luma Music을 설정하고 음악 서버에 로그인한 후 보관함을 준비하는 방법을 알아봅니다.",
     "Learn how to set up Luma Music for the first time, sign in to your music server, and prepare your library."
   ],

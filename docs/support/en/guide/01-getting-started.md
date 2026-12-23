@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (build 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [about-luma-music, set-up-luma-music, library-indexing]
+related: [about-anti-music, set-up-anti-music, library-indexing]
 ---
 
 Luma Music plays the music in your own server on iPhone and iPad. This guide explains the app in order, from first launch to advanced settings. If you're looking for one problem, the [support articles](../README.md) may be faster.
@@ -75,6 +75,6 @@ Chapter 2 looks at the app's structure and common gestures.
 
 ## Learn more
 
-- [About Luma Music](../about-luma-music.md)
-- [Set up Luma Music on iPhone or iPad](../set-up-luma-music.md)
+- [About Luma Music](../about-anti-music.md)
+- [Set up Luma Music on iPhone or iPad](../set-up-anti-music.md)
 - [About library indexing](../library-indexing.md)

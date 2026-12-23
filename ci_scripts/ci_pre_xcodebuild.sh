@@ -18,7 +18,7 @@ if [ -n "$CI_TAG" ]; then
   fi
   echo "Setting marketing version to $VERSION from tag $CI_TAG"
   cd "$CI_PRIMARY_REPOSITORY_PATH"
-  /usr/bin/sed -i '' -E "s/MARKETING_VERSION = [^;]+;/MARKETING_VERSION = ${VERSION};/g" Luma.xcodeproj/project.pbxproj
+  /usr/bin/sed -i '' -E "s/MARKETING_VERSION = [^;]+;/MARKETING_VERSION = ${VERSION};/g" Anti.xcodeproj/project.pbxproj
 else
   echo "No CI_TAG set — leaving marketing version untouched."
 fi

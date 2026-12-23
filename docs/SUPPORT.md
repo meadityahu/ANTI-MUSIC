@@ -10,7 +10,7 @@ The [support center](support/README.md) has a full article for each part of the 
 
 | Topic | Article |
 | :--- | :--- |
-| Install and first setup | [Set up Luma Music](support/en/set-up-luma-music.md) · [Install and update](support/en/install-and-update.md) |
+| Install and first setup | [Set up Luma Music](support/en/set-up-anti-music.md) · [Install and update](support/en/install-and-update.md) |
 | Server connection | [About supported servers](support/en/supported-servers.md) · [Add a server](support/en/add-a-server.md) · [Quick Connect](support/en/quick-connect.md) |
 | Sound | [Audio quality](support/en/audio-quality.md) · [Lossless audio](support/en/lossless-audio.md) · [Dolby Atmos](support/en/dolby-atmos.md) |
 | Playback | [Play music](support/en/play-music.md) · [Gapless](support/en/gapless.md) · [Crossfade](support/en/crossfade.md) · [AirPlay](support/en/airplay.md) |
@@ -18,7 +18,7 @@ The [support center](support/README.md) has a full article for each part of the 
 | Storage | [Downloads](support/en/downloads.md) · [Storage and cache](support/en/storage-and-cache.md) |
 | Library and system | [Your library](support/en/use-your-library.md) · [Siri and Shortcuts](support/en/siri-and-shortcuts.md) · [Widgets](support/en/widgets.md) |
 | When something breaks | [Report a problem](support/en/report-a-problem.md) · [Sign-in](support/en/cant-sign-in.md) · [Playback](support/en/playback-problems.md) |
-| Data and access | [Privacy](support/en/privacy.md) · [Accessibility](support/en/accessibility-in-luma-music.md) |
+| Data and access | [Privacy](support/en/privacy.md) · [Accessibility](support/en/accessibility-in-anti-music.md) |
 | Learn in order | [User guide](support/en/guide/README.md) |
 
 한국어: [지원 센터](support/README.md)에서 모든 문서를 볼 수 있습니다.

@@ -40,7 +40,7 @@ def localization_errors():
 def architecture_errors():
     platform_import = re.compile(r"^\s*(?:@\w+\s+)*import\s+(?:\w+\s+)?(SwiftUI|UIKit|AppKit)\b")
     shared_instance = re.compile(r"\bstatic\s+(?:let|var)\s+shared\b")
-    for layer in ("Luma/Models/Domain", "Luma/Services/Protocols"):
+    for layer in ("Anti/Models/Domain", "Anti/Services/Protocols"):
         for source in sorted((ROOT / layer).rglob("*.swift")):
             for number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
                 code = line.partition("//")[0]
@@ -75,14 +75,14 @@ def toolbar_chrome_errors():
     custom_chrome = re.compile(
         r"\bLumaDoneButtonStyle\b|\blumaGlassButton\b|\blumaGlassCapsule\b|\.glassEffect\("
     )
-    deprecated_style = ROOT / "Luma/DesignSystem/Components/LumaDoneButtonStyle.swift"
+    deprecated_style = ROOT / "Anti/DesignSystem/Components/LumaDoneButtonStyle.swift"
     if deprecated_style.exists():
         yield f"{deprecated_style.relative_to(ROOT)}: use a native ButtonRole instead of a custom Done button style"
 
     role_wrapper = re.compile(r"\bLumaToolbar(Close|Cancel|Confirm)Button\b")
     # Views that are only ever placed inside a ToolbarItem by their caller.
     toolbar_only_views = {
-        "Luma/Views/Browse/DownloadedView+Management.swift": "downloadSelectionControls",
+        "Anti/Views/Browse/DownloadedView+Management.swift": "downloadSelectionControls",
     }
 
     for source in sorted((ROOT / "Luma").rglob("*.swift")):
@@ -128,7 +128,7 @@ def toolbar_chrome_errors():
 
 def ux_writing_errors():
     """Keep the glossary and the requested tone from drifting."""
-    catalog = ROOT / "Luma/Localizable.xcstrings"
+    catalog = ROOT / "Anti/Localizable.xcstrings"
     data = json.loads(catalog.read_text(encoding="utf-8"))["strings"]
     forbidden = {
         "ko": re.compile(
@@ -154,7 +154,7 @@ def ux_writing_errors():
     for key in required:
         if key not in data:
             yield f"{catalog.relative_to(ROOT)}: missing required UX string {key!r}"
-    watch = json.loads((ROOT / "LumaWatch/Localizable.xcstrings").read_text(encoding="utf-8"))["strings"]
+    watch = json.loads((ROOT / "AntiWatch/Localizable.xcstrings").read_text(encoding="utf-8"))["strings"]
     for key, entry in [*data.items(), *watch.items()]:
         if entry.get("extractionState") == "stale":
             continue
@@ -165,7 +165,7 @@ def ux_writing_errors():
             if "..." in value:
                 yield f"{catalog.relative_to(ROOT)}: {lang} value for {key!r} uses three periods instead of …"
 
-    user_facing_sources = ("Luma/Views", "Luma/Models/Help", "LumaWidgets", "LumaWatch", "Luma/DesignSystem", "Luma/Siri")
+    user_facing_sources = ("Anti/Views", "Anti/Models/Help", "LumaWidgets", "LumaWatch", "Anti/DesignSystem", "Anti/Siri")
     korean_retired = re.compile(r"비밀번호|라이브러리|볼륨|디바이스|스토리지|하세요|해 주세요|활성화|비활성화")
     for folder in user_facing_sources:
         for source in sorted((ROOT / folder).rglob("*.swift")):

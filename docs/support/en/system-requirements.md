@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (build 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [about-luma-music, install-and-update, supported-servers]
+related: [about-anti-music, install-and-update, supported-servers]
 ---
 
 Luma Music runs on iPhone and iPad, and it needs a music server of your own before it can play anything. Check the conditions below, then install the app.
@@ -71,5 +71,5 @@ Luma Music isn't available on the App Store or TestFlight yet. Installing the IP
 ## Learn more
 
 - [Install and update Luma Music](install-and-update.md)
-- [Set up Luma Music on iPhone or iPad](set-up-luma-music.md)
+- [Set up Luma Music on iPhone or iPad](set-up-anti-music.md)
 - [About supported music servers](supported-servers.md)

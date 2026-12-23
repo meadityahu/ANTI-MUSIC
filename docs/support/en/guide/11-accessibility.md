@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (build 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [accessibility-in-luma-music, lyrics, play-music]
+related: [accessibility-in-anti-music, lyrics, play-music]
 ---
 
 Luma Music follows iOS accessibility settings.
@@ -37,6 +37,6 @@ Colors are adjusted for light and dark mode. Turning on **Increase Contrast** in
 
 ## Learn more
 
-- [Accessibility features](../accessibility-in-luma-music.md)
+- [Accessibility features](../accessibility-in-anti-music.md)
 - [View lyrics](../lyrics.md)
 - [Play music](../play-music.md)

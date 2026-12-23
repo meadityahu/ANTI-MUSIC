@@ -105,7 +105,7 @@ jobs:
           ### Downloads
           - **Android:** \`ANTI-MUSIC-${TAG}-android.apk\`
           - **Windows (x64):** \`ANTI-MUSIC-${TAG}-windows-x64.zip\` — extract and run \`anti_music.exe\`
-          - **iOS / iPadOS / watchOS:** Open \`Luma.xcodeproj\` in Xcode on macOS to build with your own signing team
+          - **iOS / iPadOS / watchOS:** Open \`Anti.xcodeproj\` in Xcode on macOS to build with your own signing team
 
           ### What's Included
           - **Adaptive cross-platform UI** — sidebar navigation & bottom desktop dock with volume control on Windows, bottom navigation & floating glass mini-player on Android

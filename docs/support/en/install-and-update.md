@@ -11,7 +11,7 @@ os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
 popular: true
-related: [system-requirements, set-up-luma-music, report-a-problem]
+related: [system-requirements, set-up-anti-music, report-a-problem]
 ---
 
 Luma Music is distributed as an IPA file on GitHub Releases. Once it's installed, adding the source to your sideloading tool makes later builds easier to get.
@@ -79,6 +79,6 @@ The About screen shows the app version and build number. Release notes are on [R
 
 ## Learn more
 
-- [Set up Luma Music on iPhone or iPad](set-up-luma-music.md)
+- [Set up Luma Music on iPhone or iPad](set-up-anti-music.md)
 - [About supported music servers](supported-servers.md)
 - [Report a problem to Luma Music Support](report-a-problem.md)

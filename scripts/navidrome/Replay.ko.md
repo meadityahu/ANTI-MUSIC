@@ -20,8 +20,8 @@ macOS Xcode 환경에서는 같은 서버를 앱 통합 테스트에 전달할 �
 
 ```sh
 python3 scripts/navidrome/test_replay_history.py /path/to/navidrome \
-  xcodebuild -project Luma.xcodeproj -scheme LumaTests -destination 'platform=macOS' \
-  -only-testing:LumaTests/ReplayHistoryTests test
+  xcodebuild -project Anti.xcodeproj -scheme LumaTests -destination 'platform=macOS' \
+  -only-testing:AntiTests/ReplayHistoryTests test
 ```
 
 ## 데이터 해석
@@ -34,19 +34,19 @@ Native 날짜는 서버에 기록된 제출 시각이며 초 단위입니다. Lu
 
 | 영역 | 경로 |
 |---|---|
-| `Luma/App` | `AppContainer.swift`, `LumaApp.swift` |
-| `Luma/Models/Domain` | `PlaybackEventDTO.swift`, `WrappedData.swift` |
-| `Luma/ObservableState` | `ServerState.swift` |
-| `Luma/Services/Implementations` | `LibraryIndexService.swift`, `LibraryService.swift`, `PlayerService+Reporting.swift`, `ReplayHistoryStore.swift`, `ReplayHistorySync.swift`, `StatsService.swift` |
-| `Luma/Services/Playback` | `PlaybackMeterMailbox.swift` |
-| `Luma/Services/Protocols` | `LibraryServiceProtocol.swift` |
-| `Luma/Utilities` | `HapticFeedback.swift` |
-| `Luma/Views/Main` | `DiscoverView.swift`, `FullPlayerView.swift`, `MiniPlayerAccessoryView.swift` |
-| `Luma/Views/Main/Player` | `AppleMusicLyricsBackground.swift`, `LyricsArtwork.metal`, `PlayerTransportControls.swift` |
-| `Luma/Views/Platform/macOS` | `BottomPlayerBar.swift`, `FullPlayerExpandedView.swift`, `MiniPlayerWindowView.swift` |
-| `Luma/Views/Wrapped/Components` | `WrappedStatHero.swift` |
-| `Luma/Views/Wrapped/Story` | `WrappedStoryPlayerView.swift` |
-| `Luma/Views/Wrapped` | `WrappedView.swift` |
+| `Anti/App` | `AppContainer.swift`, `LumaApp.swift` |
+| `Anti/Models/Domain` | `PlaybackEventDTO.swift`, `WrappedData.swift` |
+| `Anti/ObservableState` | `ServerState.swift` |
+| `Anti/Services/Implementations` | `LibraryIndexService.swift`, `LibraryService.swift`, `PlayerService+Reporting.swift`, `ReplayHistoryStore.swift`, `ReplayHistorySync.swift`, `StatsService.swift` |
+| `Anti/Services/Playback` | `PlaybackMeterMailbox.swift` |
+| `Anti/Services/Protocols` | `LibraryServiceProtocol.swift` |
+| `Anti/Utilities` | `HapticFeedback.swift` |
+| `Anti/Views/Main` | `DiscoverView.swift`, `FullPlayerView.swift`, `MiniPlayerAccessoryView.swift` |
+| `Anti/Views/Main/Player` | `AppleMusicLyricsBackground.swift`, `LyricsArtwork.metal`, `PlayerTransportControls.swift` |
+| `Anti/Views/Platform/macOS` | `BottomPlayerBar.swift`, `FullPlayerExpandedView.swift`, `MiniPlayerWindowView.swift` |
+| `Anti/Views/Wrapped/Components` | `WrappedStatHero.swift` |
+| `Anti/Views/Wrapped/Story` | `WrappedStoryPlayerView.swift` |
+| `Anti/Views/Wrapped` | `WrappedView.swift` |
 | `LumaTests` | `ArtworkSceneTests.swift`, `PlaybackBeatMeterTests.swift`, `ReplayHistoryTests.swift` |
 | `Packages/SwiftSonic/Sources/swiftsonic/Navidrome` | `NavidromeNativeAPI.swift` |
 | `Packages/SwiftSonic/Sources/swiftsonic/Transport` | `URLSessionTransport.swift` |

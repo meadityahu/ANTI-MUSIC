@@ -61,7 +61,7 @@ Xcode 빌드와 실기기 실행은 이 환경에서 할 수 없었습니다. �
 | 2 | 한국어와 영어가 각각 자연스러움 | 대체로 통과 | 한국어 합니다체/하십시오체 구분, 영어 문장형 대문자와 명령문. 원어민 감수는 하지 못함 |
 | 3 | 문서만 읽고 기능을 사용할 수 있음 | 통과 | 모든 절차에 실제 진입 경로(프로필 → 설정 → …) 포함 |
 | 4 | 메뉴 이름이 실제 UI와 일치 | 통과 | `Localizable.xcstrings`의 한국어·영어 문자열과 대조. '오디오 음질'→'오디오 품질' 등 기존 오류 수정 |
-| 5 | 지원 앱 버전·OS가 정확 | 통과 | `Luma-Info.plist`(261116), pbxproj 배포 대상 18.6, 기기 계열 1,2 |
+| 5 | 지원 앱 버전·OS가 정확 | 통과 | `Anti-Info.plist`(261116), pbxproj 배포 대상 18.6, 기기 계열 1,2 |
 | 6 | 기술 설명이 실제 구현과 일치 | 통과 (근거 기록) | 재생 경로 분기(`requiresSystemPlayer`), 크로스페이드 무선 미적용, 44.1kHz 고정, CloudKit 비활성 등 코드 근거 확인 |
 | 7 | 중요한 제한 사항 누락 없음 | 통과 | Atmos·고해상도 갭리스 미적용, Bluetooth/AirPlay 페이드 미적용, Quick Connect 전용 조건, 다중 서버 전환 UI 부재 |
 | 8 | 문제 해결 순서가 합리적 | 통과 | 되돌릴 수 있는 확인 → 설정 → 재설정/삭제 → 신고 순서. 삭제 앞에 손실 고지 |
@@ -125,7 +125,7 @@ Xcode 빌드와 실기기 실행은 이 환경에서 할 수 없었습니다. �
 | 앱 변경 | 갱신할 문서 |
 | :--- | :--- |
 | 설정 화면의 항목 이름·순서 | `SUPPORT_LOCALIZATION_GLOSSARY.md`, 관련 지원 문서 전체 |
-| 기본값(캐시 2GB, 크로스페이드 0초 등) | `storage-and-cache`, `crossfade`, `set-up-luma-music` |
+| 기본값(캐시 2GB, 크로스페이드 0초 등) | `storage-and-cache`, `crossfade`, `set-up-anti-music` |
 | 재생 경로·엔진 동작 | `lossless-audio`, `gapless`, `dolby-atmos`, `volume-leveling` |
 | 새 외부 서비스 | `privacy`, `external-services` |
 | 새 화면·기능 | 인벤토리에 문서 추가, 한국어·영어 동시 작성 |

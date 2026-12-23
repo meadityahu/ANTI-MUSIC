@@ -7,7 +7,7 @@ status: internal
 
 # 지원 문서 용어 대응표
 
-한국어·영어 문서에서 같은 대상을 같은 이름으로 부르기 위한 기준입니다. UI 이름은 앱의 `Luma/Localizable.xcstrings` 값과 일치해야 합니다.
+한국어·영어 문서에서 같은 대상을 같은 이름으로 부르기 위한 기준입니다. UI 이름은 앱의 `Anti/Localizable.xcstrings` 값과 일치해야 합니다.
 
 ## 1. 화면과 설정 이름
 

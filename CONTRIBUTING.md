@@ -114,7 +114,7 @@ All UI code must use the design system. Never write magic-number spacing, hardco
 | Colors | Semantic SwiftUI colors for text/background; `lumaAccent` only on primary interactive elements |
 | Empty/error states | Use `EmptyStateView` — never `ContentUnavailableView` |
 
-See `Luma/DesignSystem/README.md` for the full component catalogue, token reference, and rules for adding new components or colors.
+See `Anti/DesignSystem/README.md` for the full component catalogue, token reference, and rules for adding new components or colors.
 
 ### Keychain policy
 
@@ -171,7 +171,7 @@ xcodebuild -scheme Luma \
 # CI picks the newest installed iPhone automatically; locally choose any
 # installed iPhone (no model is required).
 SIMULATOR_UDID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
-xcodebuild test -project Luma.xcodeproj -scheme LumaTests \
+xcodebuild test -project Anti.xcodeproj -scheme LumaTests \
   -destination "platform=iOS Simulator,id=${SIMULATOR_UDID}" \
   CODE_SIGNING_ALLOWED=NO
 ```
@@ -216,7 +216,7 @@ Run the same gates locally before pushing:
 
 ```sh
 SIMULATOR_UDID="$(xcrun simctl list devices available | awk -F '[()]' '/iPhone/ {print $2; exit}')"
-xcodebuild test -project Luma.xcodeproj -scheme LumaTests \
+xcodebuild test -project Anti.xcodeproj -scheme LumaTests \
   -destination "platform=iOS Simulator,id=${SIMULATOR_UDID}" \
   CODE_SIGNING_ALLOWED=NO
 ```
@@ -251,7 +251,7 @@ warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 |----------|---------|
 | **Source** | Xcode build system — `appintentsmetadataprocessor` runs on every project |
 | **Cause** | The processor is injected by Xcode regardless of whether the project uses AppIntents. It emits this warning when `AppIntents.framework` is absent from the dependency graph. |
-| **Action** | Suppressed by the `-v "appintentsmetadataprocessor"` filter in the quality-gate commands above. Luma now ships App Intents (`Luma/Siri`), so the app target no longer emits this line; the filter is kept as a safety net for targets without the dependency. |
+| **Action** | Suppressed by the `-v "appintentsmetadataprocessor"` filter in the quality-gate commands above. Luma now ships App Intents (`Anti/Siri`), so the app target no longer emits this line; the filter is kept as a safety net for targets without the dependency. |
 | **Revisit** | When every target in the project links AppIntents — then the filter (and this entry) can be deleted. |
 
 ---

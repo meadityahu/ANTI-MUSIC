@@ -10,7 +10,7 @@ applies_to: Luma Music 1.0 (빌드 261116)
 os: iOS 18.6, iPadOS 18.6
 reviewed: 2026-12-07
 status: published
-related: [about-luma-music, set-up-luma-music, library-indexing]
+related: [about-anti-music, set-up-anti-music, library-indexing]
 ---
 
 Luma Music은 직접 운영하는 음악 서버의 보관함을 iPhone과 iPad에서 재생하는 앱입니다. 이 설명서는 앱을 처음 열어 기본 설정을 마치는 순간부터 고급 설정까지 순서대로 설명합니다. 특정 문제를 찾고 있다면 [지원 문서](../README.md)가 더 빠를 수 있습니다.
@@ -75,6 +75,6 @@ Luma Music은 GitHub Releases의 IPA 파일로 배포됩니다. App Store나 Tes
 
 ## 더 알아보기
 
-- [Luma Music에 관하여](../about-luma-music.md)
-- [iPhone 또는 iPad에서 Luma Music 설정하기](../set-up-luma-music.md)
+- [Luma Music에 관하여](../about-anti-music.md)
+- [iPhone 또는 iPad에서 Luma Music 설정하기](../set-up-anti-music.md)
 - [보관함 인덱싱에 관하여](../library-indexing.md)

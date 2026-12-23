@@ -14,7 +14,7 @@ log=build/logs/ipa-$stamp.log
 mkdir -p build/logs build/Unsigned
 
 rm -rf "$archive"
-if ! xcodebuild -project Luma.xcodeproj -scheme Luma -configuration Release \
+if ! xcodebuild -project Anti.xcodeproj -scheme Luma -configuration Release \
     -destination generic/platform=iOS -derivedDataPath "$derived" -archivePath "$archive" \
     CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= archive >"$log" 2>&1; then
     grep -E "error:|No space" "$log" | sort -u | head -20
@@ -43,8 +43,8 @@ ditto "$app" "$staging/Payload/Luma.app"
 # Ad-hoc sign every bundle with its real entitlements so the group survives.
 payload="$staging/Payload/Luma.app"
 group=$(/usr/libexec/PlistBuddy -c 'Print :LumaAppGroupIdentifier' "$payload/Info.plist")
-sed "s/\$(LUMA_APP_GROUP_IDENTIFIER)/$group/" LumaWidgetsExtension.entitlements >"$staging/widget.ent"
-sed "s/\$(LUMA_APP_GROUP_IDENTIFIER)/$group/" Luma/Luma.entitlements >"$staging/app.ent"
+sed "s/\$(LUMA_APP_GROUP_IDENTIFIER)/$group/" AntiWidgetsExtension.entitlements >"$staging/widget.ent"
+sed "s/\$(LUMA_APP_GROUP_IDENTIFIER)/$group/" Anti/Anti.entitlements >"$staging/app.ent"
 for framework in "$payload"/Frameworks/*.framework; do
     if [ -d "$framework" ]; then codesign -f -s - "$framework" >/dev/null 2>&1; fi
 done

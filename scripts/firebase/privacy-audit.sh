@@ -3,7 +3,7 @@
 # put free-form media/account data into a telemetry call.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-DIAG="${ROOT}/Luma/Services/Diagnostics"
+DIAG="${ROOT}/Anti/Services/Diagnostics"
 FAIL=0
 fail() { echo "FAIL  $1"; FAIL=1; }
 pass() { echo "PASS  $1"; }
@@ -32,7 +32,7 @@ else
 fi
 
 for key in FirebaseCrashlyticsCollectionEnabled firebase_performance_collection_enabled firebase_performance_instrumentation_enabled; do
-  value="$(plutil -extract "$key" raw -o - "$ROOT/Luma-Info.plist" 2>/dev/null || true)"
+  value="$(plutil -extract "$key" raw -o - "$ROOT/Anti-Info.plist" 2>/dev/null || true)"
   [[ "$value" == "false" ]] && pass "$key=false" || fail "$key is not false"
 done
 

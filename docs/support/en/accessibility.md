@@ -1,4 +1,4 @@
-<!-- redirect: accessibility-in-luma-music -->
+<!-- redirect: accessibility-in-anti-music -->
 # Page moved
 
-This page moved to [Accessibility features](accessibility-in-luma-music.md).
+This page moved to [Accessibility features](accessibility-in-anti-music.md).

@@ -1,4 +1,4 @@
-<p align="center"><img src="./Luma/Assets.xcassets/AppIcon.appiconset/luma-icon-1024.png" alt="ANTI MUSIC app icon" width="112" /></p>
+<p align="center"><img src="./Anti/Assets.xcassets/AppIcon.appiconset/anti-icon-1024.png" alt="ANTI MUSIC app icon" width="112" /></p>
 
 <h1 align="center">ANTI MUSIC</h1>
 
@@ -12,7 +12,7 @@
 
 | Platform | Location | Stack | Status |
 | :--- | :--- | :--- | :--- |
-| **iOS / iPadOS / watchOS** | `Luma/`, `LumaWatch/`, `LumaWidgets/`, `Luma.xcodeproj` | SwiftUI, Metal, AVFoundation | Rebranded MPL-2.0 fork of Luma Music (requires macOS + Xcode to compile) |
+| **iOS / iPadOS / watchOS** | `Anti/`, `AntiWatch/`, `AntiWidgets/`, `Anti.xcodeproj` | SwiftUI, Metal, AVFoundation | Rebranded MPL-2.0 fork of Luma Music (requires macOS + Xcode to compile) |
 | **Android** | `anti_music_app/` | Flutter (Dart) + `audioplayers` | Cross-platform app + APK build |
 | **Windows** | `anti_music_app/` | Flutter (Dart) + Windows Media Foundation | Cross-platform app + GitHub Actions CI Windows EXE build |
 
@@ -49,7 +49,7 @@ Prebuilt **Android APK** and **Windows x64 ZIP** artifacts are also configured i
 
 The iOS, iPadOS, and watchOS source is a rebranded fork of **Luma Music** (originally developed from **Cassette** by Mathieu Dubart).
 
-- Open `Luma.xcodeproj` in **Xcode** on macOS.
+- Open `Anti.xcodeproj` in **Xcode** on macOS.
 - Replace the `PRODUCT_BUNDLE_IDENTIFIER` values with your own Apple Developer team prefix before signing for a device.
 - All original MPL-2.0 copyright notices and provenance files are preserved.
 
