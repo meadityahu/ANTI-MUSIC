@@ -1,0 +1,93 @@
+// Luma — Music client for Subsonic/OpenSubsonic servers
+// Copyright (C) 2026 Mathieu Dubart
+// Licensed under the Mozilla Public License 2.0.
+// See LICENSE file in the project root for full license information.
+
+import SwiftUI
+
+/// Combined troubleshooting, diagnostics, logging, and onboarding settings.
+/// The former Diagnostics / Advanced / Developer rows now live here as one
+/// destination so the main settings list stays focused on music preferences.
+struct AdvancedSettingsView: View {
+    @Environment(\.appContainer) private var container
+    @State private var isClearingCache = false
+    @State private var showClearCacheConfirm = false
+    @State private var showResetSignInConfirm = false
+    @State private var showIntroduction = false
+
+    var body: some View {
+        Form {
+            Section {
+                SettingsActionRow("Clear Cache", isDestructive: true, isBusy: isClearingCache) {
+                    showClearCacheConfirm = true
+                }
+            } header: {
+                SettingsSectionHeader("Troubleshooting")
+            } footer: {
+                SettingsSectionFooter("Clears playback cache, artwork memory, descriptions, and translations. Downloads and server sign-ins are kept.")
+            }
+
+            DiagnosticsSettingsSections()
+
+            DeveloperLogsSection()
+
+            Section {
+                SettingsActionRow("View Start Screen Again") {
+                    showIntroduction = true
+                }
+                .accessibilityIdentifier("advanced.replay-start-screen")
+
+                OnboardingReplayButton()
+
+                SettingsActionRow("Reset Sign-In Data", isDestructive: true) {
+                    showResetSignInConfirm = true
+                }
+            } header: {
+                SettingsSectionHeader("Onboarding")
+            } footer: {
+                SettingsSectionFooter("Resetting sign-in deletes saved servers and passwords, then starts onboarding again.")
+            }
+        }
+        .formStyle(.grouped)
+        .modifier(SettingsSubpageStyle())
+        .navigationTitle(Text("Advanced"))
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showIntroduction) {
+            LumaReleaseIntroductionView(isUpdate: false) {
+                showIntroduction = false
+            }
+            .presentationDetents([.large])
+        }
+        .confirmationDialog(
+            "Clear all cached data?",
+            isPresented: $showClearCacheConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Clear Cache", role: .destructive) {
+                Task { await clearCache() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Downloads and server logins are kept.")
+        }
+        .confirmationDialog(
+            "Reset sign-in data?",
+            isPresented: $showResetSignInConfirm,
+            titleVisibility: .visible
+        ) {
+            Button("Reset Sign-In Data", role: .destructive) {
+                Task { await container?.replayOnboarding() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Saved servers and passwords are deleted from this device.")
+        }
+    }
+
+    private func clearCache() async {
+        guard let container else { return }
+        isClearingCache = true
+        defer { isClearingCache = false }
+        await container.resetAllCachedData()
+    }
+}

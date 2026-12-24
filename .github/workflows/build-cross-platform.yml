@@ -1,0 +1,132 @@
+name: Build ANTI MUSIC (Android & Windows)
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - "v*"
+    paths:
+      - "anti_music_app/**"
+      - ".github/workflows/build-cross-platform.yml"
+  pull_request:
+    paths:
+      - "anti_music_app/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: anti_music_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  build-android:
+    needs: analyze-and-test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: anti_music_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANTI-MUSIC-android-apk
+          path: anti_music_app/build/app/outputs/flutter-apk/app-release.apk
+
+  build-windows:
+    needs: analyze-and-test
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: anti_music_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - name: Package Windows build
+        shell: pwsh
+        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath ANTI-MUSIC-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ANTI-MUSIC-windows-x64
+          path: anti_music_app/ANTI-MUSIC-windows-x64.zip
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-android, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p release-assets
+          cp artifacts/ANTI-MUSIC-android-apk/app-release.apk "release-assets/ANTI-MUSIC-${TAG}-android.apk"
+          cp artifacts/ANTI-MUSIC-windows-x64/ANTI-MUSIC-windows-x64.zip "release-assets/ANTI-MUSIC-${TAG}-windows-x64.zip"
+
+          cat <<EOF > release-notes.md
+          ## ANTI MUSIC ${TAG}
+
+          Open-source Navidrome & OpenSubsonic music player for **Android**, **Windows**, and **iOS/iPadOS/watchOS**.
+
+          ### Downloads
+          - **Android:** \`ANTI-MUSIC-${TAG}-android.apk\`
+          - **Windows (x64):** \`ANTI-MUSIC-${TAG}-windows-x64.zip\` — extract and run \`anti_music.exe\`
+          - **iOS / iPadOS / watchOS:** Open \`Anti.xcodeproj\` in Xcode on macOS to build with your own signing team
+
+          ### What's Included
+          - **Adaptive cross-platform UI** — sidebar navigation & bottom desktop dock with volume control on Windows, bottom navigation & floating glass mini-player on Android
+          - **Living artwork backdrop** — animated ambient colors derived from each album palette, with a **Reduce Motion** toggle
+          - **Synchronized lyrics** — OpenSubsonic structured lyrics, classic Subsonic LRC, and optional **LRCLIB** fallback with tap-to-seek and word-by-word highlight
+          - **Navidrome / OpenSubsonic client** — salted MD5 auth, Home, Library (Albums, Artists, Playlists, Favorites), live \`search3\`, streaming quality selector, and lossless badges
+          - **Built-in Demo Library** — explore the interface and synced lyrics immediately before connecting a server
+
+          ### Notes
+          - Android APK is signed with the default Flutter release key (enable "Install unknown apps" to sideload).
+
+          ### License & Attribution
+          Licensed under **Mozilla Public License 2.0 (MPL-2.0)**.
+          Forked from [Luma Music](https://github.com/GimGyumin/Luma-Music) (© 2026 Kyumin), originally developed from [Cassette](https://github.com/MathieuDubart/cassette) (© 2024–2026 Mathieu Dubart).
+          EOF
+
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" release-assets/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "ANTI MUSIC ${TAG}" \
+              --notes-file release-notes.md
+          fi

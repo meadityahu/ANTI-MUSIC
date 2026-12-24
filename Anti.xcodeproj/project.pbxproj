@@ -1,0 +1,1254 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AC7C00000000000000000013 /* AntiWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = AC7C00000000000000000001 /* AntiWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BE67AD5E2FA813B8006A9B73 /* guides in Resources */ = {isa = PBXBuildFile; fileRef = BE67AD5D2FA813B8006A9B73 /* guides */; };
+		BE67AD5F2FA813B8006A9B73 /* guides in Resources */ = {isa = PBXBuildFile; fileRef = BE67AD5D2FA813B8006A9B73 /* guides */; };
+		DB04DC0F2FB3CA280077CCD3 /* AntiWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DBBC62D52FB3B9A600010D3F /* AntiWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DB2EFE092FBF805C00C2C11F /* AudioStreaming in Frameworks */ = {isa = PBXBuildFile; productRef = DB2EFE082FBF805C00C2C11F /* AudioStreaming */; };
+		DBA4A77D2F9BE3C8008BC5A9 /* SwiftSonic in Frameworks */ = {isa = PBXBuildFile; productRef = DBA4A77C2F9BE3C8008BC5A9 /* SwiftSonic */; };
+		AC7C00000000000000000015 /* SwiftSonic in Frameworks */ = {isa = PBXBuildFile; productRef = AC7C00000000000000000016 /* SwiftSonic */; };
+		DBBC62D82FB3B9A600010D3F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DBBC62D72FB3B9A600010D3F /* WidgetKit.framework */; };
+		DBBC62DA2FB3B9A600010D3F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DBBC62D92FB3B9A600010D3F /* SwiftUI.framework */; };
+		FB0010000000000000000001 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = FB0010000000000000000002 /* FirebaseCore */; };
+		FB0010000000000000000004 /* FirebasePerformance in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = FB0010000000000000000005 /* FirebasePerformance */; };
+		FB0010000000000000000006 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; platformFilter = ios; productRef = FB0010000000000000000007 /* FirebaseCrashlytics */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AC7C00000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AC7C00000000000000000010;
+			remoteInfo = AntiWatch;
+		};
+		DB04DC082FB3C9950077CCD3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBBC62D42FB3B9A600010D3F;
+			remoteInfo = AntiWidgetsExtension;
+		};
+		DB04DC0C2FB3C9EE0077CCD3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBBC62D42FB3B9A600010D3F;
+			remoteInfo = AntiWidgetsExtension;
+		};
+		DB04DC102FB3CA280077CCD3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBBC62D42FB3B9A600010D3F;
+			remoteInfo = AntiWidgetsExtension;
+		};
+		DBA4A75F2F9BBFCC008BC5A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBA4A7502F9BBFCB008BC5A9;
+			remoteInfo = Luma;
+		};
+		DBA4A7692F9BBFCC008BC5A9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DBA4A7502F9BBFCB008BC5A9;
+			remoteInfo = Luma;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AC7C00000000000000000014 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				AC7C00000000000000000013 /* AntiWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB04DC122FB3CA280077CCD3 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DB04DC0F2FB3CA280077CCD3 /* AntiWidgetsExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AC7C00000000000000000001 /* AntiWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AntiWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BE67AD5D2FA813B8006A9B73 /* guides */ = {isa = PBXFileReference; lastKnownFileType = folder; name = guides; path = docs/guides; sourceTree = SOURCE_ROOT; };
+		DBA4A7512F9BBFCB008BC5A9 /* Anti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Anti.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBA4A75E2F9BBFCC008BC5A9 /* AntiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AntiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBA4A7682F9BBFCC008BC5A9 /* AntiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AntiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBBC62D52FB3B9A600010D3F /* AntiWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AntiWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBBC62D72FB3B9A600010D3F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		DBBC62D92FB3B9A600010D3F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		DBBC62EB2FB3BD0800010D3F /* AntiWidgetsExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AntiWidgetsExtension.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		AC7C00000000000000000003 /* Exceptions for "Anti" folder in "AntiWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/Domain/RepeatMode.swift,
+				Shared/MusicPlaceholderArtwork.swift,
+				Models/Domain/HighEfficiencyAACPolicy.swift,
+				Shared/Watch/WatchDownloadIndex.swift,
+				Shared/Watch/WatchLink.swift,
+				Shared/Watch/WatchLocalQueue.swift,
+				Shared/Watch/WatchStreamSigner.swift,
+			);
+			target = AC7C00000000000000000010 /* AntiWatch */;
+		};
+		DBA4A7F12F9BBFCC008BC5A9 /* Exceptions for "Luma" folder in "Luma" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DesignSystem/AntiColors.md,
+				DesignSystem/Platform/CONVENTIONS.md,
+				DesignSystem/README.md,
+			);
+			target = DBA4A7502F9BBFCB008BC5A9 /* Anti */;
+		};
+		DBBC62E72FB3B9A700010D3F /* Exceptions for "AntiWidgets" folder in "AntiWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */;
+		};
+		DBBC62ED2FB3BD3000010D3F /* Exceptions for "Anti" folder in "AntiWidgetsExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/LibraryPreparationActivity.swift,
+				Shared/MusicPlaceholderArtwork.swift,
+				Shared/NowPlayingBridge.swift,
+				Shared/PlayPauseIntent.swift,
+				Shared/QuickConnectActivity.swift,
+				Shared/SharedNowPlayingState.swift,
+				Shared/SharedStorage.swift,
+				Shared/WidgetKind.swift,
+				Utilities/PlatformImage.swift,
+			);
+			target = DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AC7C00000000000000000002 /* AntiWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AntiWatch;
+			sourceTree = "<group>";
+		};
+		DBA4A7532F9BBFCB008BC5A9 /* Anti */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DBA4A7F12F9BBFCC008BC5A9 /* Exceptions for "Luma" folder in "Luma" target */,
+				DBBC62ED2FB3BD3000010D3F /* Exceptions for "Anti" folder in "AntiWidgetsExtension" target */,
+				AC7C00000000000000000003 /* Exceptions for "Anti" folder in "AntiWatch" target */,
+			);
+			path = Anti;
+			sourceTree = "<group>";
+		};
+		DBA4A7612F9BBFCC008BC5A9 /* AntiTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AntiTests;
+			sourceTree = "<group>";
+		};
+		DBA4A76B2F9BBFCC008BC5A9 /* AntiUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AntiUITests;
+			sourceTree = "<group>";
+		};
+		DBBC62DB2FB3B9A600010D3F /* AntiWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DBBC62E72FB3B9A700010D3F /* Exceptions for "AntiWidgets" folder in "AntiWidgetsExtension" target */,
+			);
+			path = AntiWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AC7C00000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC7C00000000000000000015 /* SwiftSonic in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A74E2F9BBFCB008BC5A9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DB2EFE092FBF805C00C2C11F /* AudioStreaming in Frameworks */,
+				FB0010000000000000000001 /* FirebaseCore in Frameworks */,
+				FB0010000000000000000004 /* FirebasePerformance in Frameworks */,
+				FB0010000000000000000006 /* FirebaseCrashlytics in Frameworks */,
+				DBA4A77D2F9BE3C8008BC5A9 /* SwiftSonic in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A75B2F9BBFCC008BC5A9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A7652F9BBFCC008BC5A9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBBC62D22FB3B9A600010D3F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBBC62DA2FB3B9A600010D3F /* SwiftUI.framework in Frameworks */,
+				DBBC62D82FB3B9A600010D3F /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C5E5FF283008669F008BB23F /* Translation */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Translation;
+			sourceTree = "<group>";
+		};
+		DBA4A7482F9BBFCB008BC5A9 = {
+			isa = PBXGroup;
+			children = (
+				C5E5FF283008669F008BB23F /* Translation */,
+				BE67AD5D2FA813B8006A9B73 /* guides */,
+				DBBC62EB2FB3BD0800010D3F /* AntiWidgetsExtension.entitlements */,
+				DBA4A7532F9BBFCB008BC5A9 /* Anti */,
+				DBA4A7612F9BBFCC008BC5A9 /* AntiTests */,
+				DBA4A76B2F9BBFCC008BC5A9 /* AntiUITests */,
+				DBBC62DB2FB3B9A600010D3F /* AntiWidgets */,
+				AC7C00000000000000000002 /* AntiWatch */,
+				DBBC62D62FB3B9A600010D3F /* Frameworks */,
+				DBA4A7522F9BBFCB008BC5A9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DBA4A7522F9BBFCB008BC5A9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DBA4A7512F9BBFCB008BC5A9 /* Anti.app */,
+				DBA4A75E2F9BBFCC008BC5A9 /* AntiTests.xctest */,
+				DBA4A7682F9BBFCC008BC5A9 /* AntiUITests.xctest */,
+				DBBC62D52FB3B9A600010D3F /* AntiWidgetsExtension.appex */,
+				AC7C00000000000000000001 /* AntiWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DBBC62D62FB3B9A600010D3F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DBBC62D72FB3B9A600010D3F /* WidgetKit.framework */,
+				DBBC62D92FB3B9A600010D3F /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AC7C00000000000000000010 /* AntiWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC7C00000000000000000009 /* Build configuration list for PBXNativeTarget "AntiWatch" */;
+			buildPhases = (
+				AC7C00000000000000000004 /* Sources */,
+				AC7C00000000000000000005 /* Frameworks */,
+				AC7C00000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AC7C00000000000000000002 /* AntiWatch */,
+			);
+			name = AntiWatch;
+			packageProductDependencies = (
+				AC7C00000000000000000016 /* SwiftSonic */,
+			);
+			productName = AntiWatch;
+			productReference = AC7C00000000000000000001 /* AntiWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DBA4A7502F9BBFCB008BC5A9 /* Anti */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBA4A7722F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "Anti" */;
+			buildPhases = (
+				DBA4A74D2F9BBFCB008BC5A9 /* Sources */,
+				DBA4A74E2F9BBFCB008BC5A9 /* Frameworks */,
+				DBA4A74F2F9BBFCB008BC5A9 /* Resources */,
+				DB04DC122FB3CA280077CCD3 /* Embed Foundation Extensions */,
+				AC7C00000000000000000014 /* Embed Watch Content */,
+				FB0010000000000000000008 /* Crashlytics dSYM Upload */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DB04DC092FB3C9950077CCD3 /* PBXTargetDependency */,
+				DB04DC0D2FB3C9EE0077CCD3 /* PBXTargetDependency */,
+				DB04DC112FB3CA280077CCD3 /* PBXTargetDependency */,
+				AC7C00000000000000000012 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DBA4A7532F9BBFCB008BC5A9 /* Anti */,
+			);
+			name = Anti;
+			packageProductDependencies = (
+				FB0010000000000000000002 /* FirebaseCore */,
+				FB0010000000000000000005 /* FirebasePerformance */,
+				FB0010000000000000000007 /* FirebaseCrashlytics */,
+				DBA4A77C2F9BE3C8008BC5A9 /* SwiftSonic */,
+				DB2EFE082FBF805C00C2C11F /* AudioStreaming */,
+			);
+			productName = Anti;
+			productReference = DBA4A7512F9BBFCB008BC5A9 /* Anti.app */;
+			productType = "com.apple.product-type.application";
+		};
+		DBA4A75D2F9BBFCC008BC5A9 /* AntiTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBA4A7752F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "AntiTests" */;
+			buildPhases = (
+				DBA4A75A2F9BBFCC008BC5A9 /* Sources */,
+				DBA4A75B2F9BBFCC008BC5A9 /* Frameworks */,
+				DBA4A75C2F9BBFCC008BC5A9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBA4A7602F9BBFCC008BC5A9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DBA4A7612F9BBFCC008BC5A9 /* AntiTests */,
+			);
+			name = AntiTests;
+			packageProductDependencies = (
+			);
+			productName = AntiTests;
+			productReference = DBA4A75E2F9BBFCC008BC5A9 /* AntiTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DBA4A7672F9BBFCC008BC5A9 /* AntiUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBA4A7782F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "AntiUITests" */;
+			buildPhases = (
+				DBA4A7642F9BBFCC008BC5A9 /* Sources */,
+				DBA4A7652F9BBFCC008BC5A9 /* Frameworks */,
+				DBA4A7662F9BBFCC008BC5A9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DBA4A76A2F9BBFCC008BC5A9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				DBA4A76B2F9BBFCC008BC5A9 /* AntiUITests */,
+			);
+			name = AntiUITests;
+			packageProductDependencies = (
+			);
+			productName = AntiUITests;
+			productReference = DBA4A7682F9BBFCC008BC5A9 /* AntiUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DBBC62E82FB3B9A700010D3F /* Build configuration list for PBXNativeTarget "AntiWidgetsExtension" */;
+			buildPhases = (
+				DBBC62D12FB3B9A600010D3F /* Sources */,
+				DBBC62D22FB3B9A600010D3F /* Frameworks */,
+				DBBC62D32FB3B9A600010D3F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DBBC62DB2FB3B9A600010D3F /* AntiWidgets */,
+			);
+			name = AntiWidgetsExtension;
+			packageProductDependencies = (
+			);
+			productName = AntiWidgetsExtension;
+			productReference = DBBC62D52FB3B9A600010D3F /* AntiWidgetsExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DBA4A7492F9BBFCB008BC5A9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					AC7C00000000000000000010 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					DBA4A7502F9BBFCB008BC5A9 = {
+						CreatedOnToolsVersion = 26.4.1;
+					};
+					DBA4A75D2F9BBFCC008BC5A9 = {
+						CreatedOnToolsVersion = 26.4.1;
+						TestTargetID = DBA4A7502F9BBFCB008BC5A9;
+					};
+					DBA4A7672F9BBFCC008BC5A9 = {
+						CreatedOnToolsVersion = 26.4.1;
+						TestTargetID = DBA4A7502F9BBFCB008BC5A9;
+					};
+					DBBC62D42FB3B9A600010D3F = {
+						CreatedOnToolsVersion = 26.4.1;
+					};
+				};
+			};
+			buildConfigurationList = DBA4A74C2F9BBFCB008BC5A9 /* Build configuration list for PBXProject "Anti" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ko,
+				Base,
+			);
+			mainGroup = DBA4A7482F9BBFCB008BC5A9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FB0010000000000000000003 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				DBA4A77B2F9BE3C8008BC5A9 /* XCLocalSwiftPackageReference "Packages/SwiftSonic" */,
+				DB2EFE072FBF805C00C2C11F /* XCLocalSwiftPackageReference "Packages/AudioStreaming" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DBA4A7522F9BBFCB008BC5A9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DBA4A7502F9BBFCB008BC5A9 /* Anti */,
+				DBA4A75D2F9BBFCC008BC5A9 /* AntiTests */,
+				DBA4A7672F9BBFCC008BC5A9 /* AntiUITests */,
+				DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */,
+				AC7C00000000000000000010 /* AntiWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC7C00000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A74F2F9BBFCB008BC5A9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE67AD5F2FA813B8006A9B73 /* guides in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A75C2F9BBFCC008BC5A9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE67AD5E2FA813B8006A9B73 /* guides in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A7662F9BBFCC008BC5A9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBBC62D32FB3B9A600010D3F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		FB0010000000000000000008 /* Crashlytics dSYM Upload */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${TARGET_BUILD_DIR}/${INFOPLIST_PATH}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+			);
+			name = "Crashlytics dSYM Upload";
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/crashlytics-upload.stamp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "\"${SRCROOT}/scripts/firebase/crashlytics-run.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AC7C00000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A74D2F9BBFCB008BC5A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A75A2F9BBFCC008BC5A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBA4A7642F9BBFCC008BC5A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DBBC62D12FB3B9A600010D3F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AC7C00000000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AC7C00000000000000000010 /* AntiWatch */;
+			targetProxy = AC7C00000000000000000011 /* PBXContainerItemProxy */;
+		};
+		DB04DC092FB3C9950077CCD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */;
+			targetProxy = DB04DC082FB3C9950077CCD3 /* PBXContainerItemProxy */;
+		};
+		DB04DC0D2FB3C9EE0077CCD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */;
+			targetProxy = DB04DC0C2FB3C9EE0077CCD3 /* PBXContainerItemProxy */;
+		};
+		DB04DC112FB3CA280077CCD3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBBC62D42FB3B9A600010D3F /* AntiWidgetsExtension */;
+			targetProxy = DB04DC102FB3CA280077CCD3 /* PBXContainerItemProxy */;
+		};
+		DBA4A7602F9BBFCC008BC5A9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBA4A7502F9BBFCB008BC5A9 /* Anti */;
+			targetProxy = DBA4A75F2F9BBFCC008BC5A9 /* PBXContainerItemProxy */;
+		};
+		DBA4A76A2F9BBFCC008BC5A9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DBA4A7502F9BBFCB008BC5A9 /* Anti */;
+			targetProxy = DBA4A7692F9BBFCC008BC5A9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		AC7C00000000000000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				"DEVELOPMENT_TEAM[sdk=watchos*]" = P8H63B9KMJ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AntiWatch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(LUMA_COMPANION_BUNDLE_IDENTIFIER)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LUMA_COMPANION_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma;
+				"LUMA_COMPANION_BUNDLE_IDENTIFIER[sdk=watchos*]" = com.kyuminkim.luma.dev.p8h63b9kmj;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LUMA_COMPANION_BUNDLE_IDENTIFIER).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		AC7C00000000000000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "AntiWatch-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(LUMA_COMPANION_BUNDLE_IDENTIFIER)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LUMA_COMPANION_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(LUMA_COMPANION_BUNDLE_IDENTIFIER).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		DBA4A7702F9BBFCC008BC5A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 261227;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				LUMA_APP_GROUP_IDENTIFIER = group.com.kyumin.Luma;
+				"LUMA_APP_GROUP_IDENTIFIER[sdk=iphoneos*]" = group.com.kyuminkim.luma.dev.p8h63b9kmj;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		DBA4A7712F9BBFCC008BC5A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 261227;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				LUMA_APP_GROUP_IDENTIFIER = group.com.kyumin.Luma;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		DBA4A7732F9BBFCC008BC5A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Anti/Anti.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = P8H63B9KMJ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_CODE_COVERAGE = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				"EXECUTABLE_NAME[sdk=iphoneos*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
+				"EXECUTABLE_NAME[sdk=iphonesimulator*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anti-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Luma needs to access your camera to take pictures for playlist artworks";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Luma uses your local network only when you enable server discovery or connect to a local Navidrome/Jellyfin server.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Luma needs to access your library to upload pictures for playlists";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.0*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.1*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.2*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.0*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.1*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.2*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.kyuminkim.luma.dev.p8h63b9kmj;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		DBA4A7742F9BBFCC008BC5A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Anti/Anti.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_CODE_COVERAGE = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
+				ENABLE_RESOURCE_ACCESS_BLUETOOTH = NO;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
+				ENABLE_RESOURCE_ACCESS_USB = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				"EXECUTABLE_NAME[sdk=iphoneos*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
+				"EXECUTABLE_NAME[sdk=iphonesimulator*]" = "$(PRODUCT_NAME)-$(CURRENT_PROJECT_VERSION)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Anti-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Luma needs to access your camera to take pictures for playlist artworks";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Luma uses your local network only when you enable server discovery or connect to a local Navidrome/Jellyfin server.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Luma needs to access your library to upload pictures for playlists";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = NO;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.0*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.1*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphoneos27.2*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.0*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.1*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				"OTHER_SWIFT_FLAGS[sdk=iphonesimulator27.2*]" = "$(inherited) -DLUMA_SIRI_TOOL_TRAITS_UNAVAILABLE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		DBA4A7762F9BBFCC008BC5A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = P8H63B9KMJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.AntiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Anti.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Anti";
+				"TEST_HOST[sdk=iphoneos*]" = "$(BUILT_PRODUCTS_DIR)/Anti.app/Anti-$(CURRENT_PROJECT_VERSION)";
+				"TEST_HOST[sdk=iphonesimulator*]" = "$(BUILT_PRODUCTS_DIR)/Anti.app/Anti-$(CURRENT_PROJECT_VERSION)";
+			};
+			name = Debug;
+		};
+		DBA4A7772F9BBFCC008BC5A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = ZKZ9SNL8LZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.AntiTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Anti.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Anti";
+				"TEST_HOST[sdk=iphoneos*]" = "$(BUILT_PRODUCTS_DIR)/Anti.app/Anti-$(CURRENT_PROJECT_VERSION)";
+				"TEST_HOST[sdk=iphonesimulator*]" = "$(BUILT_PRODUCTS_DIR)/Anti.app/Anti-$(CURRENT_PROJECT_VERSION)";
+			};
+			name = Release;
+		};
+		DBA4A7792F9BBFCC008BC5A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.AntiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Anti;
+			};
+			name = Debug;
+		};
+		DBA4A77A2F9BBFCC008BC5A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.AntiUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Anti;
+			};
+			name = Release;
+		};
+		DBBC62E92FB3B9A700010D3F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = AntiWidgetsExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = P8H63B9KMJ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_CODE_COVERAGE = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AntiWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Kyumin";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma.Widgets;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.kyuminkim.luma.dev.p8h63b9kmj.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DBBC62EA2FB3B9A700010D3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = AntiWidgetsExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = ZKZ9SNL8LZ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_CODE_COVERAGE = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AntiWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ANTI MUSIC Widgets";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Kyumin";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kyumin.Music.Luma.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AC7C00000000000000000009 /* Build configuration list for PBXNativeTarget "AntiWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC7C00000000000000000007 /* Debug */,
+				AC7C00000000000000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBA4A74C2F9BBFCB008BC5A9 /* Build configuration list for PBXProject "Anti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBA4A7702F9BBFCC008BC5A9 /* Debug */,
+				DBA4A7712F9BBFCC008BC5A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBA4A7722F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "Anti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBA4A7732F9BBFCC008BC5A9 /* Debug */,
+				DBA4A7742F9BBFCC008BC5A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBA4A7752F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "AntiTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBA4A7762F9BBFCC008BC5A9 /* Debug */,
+				DBA4A7772F9BBFCC008BC5A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBA4A7782F9BBFCC008BC5A9 /* Build configuration list for PBXNativeTarget "AntiUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBA4A7792F9BBFCC008BC5A9 /* Debug */,
+				DBA4A77A2F9BBFCC008BC5A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DBBC62E82FB3B9A700010D3F /* Build configuration list for PBXNativeTarget "AntiWidgetsExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DBBC62E92FB3B9A700010D3F /* Debug */,
+				DBBC62EA2FB3B9A700010D3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DB2EFE072FBF805C00C2C11F /* XCLocalSwiftPackageReference "Packages/AudioStreaming" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/AudioStreaming;
+		};
+		DBA4A77B2F9BE3C8008BC5A9 /* XCLocalSwiftPackageReference "Packages/SwiftSonic" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SwiftSonic;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		FB0010000000000000000003 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DB2EFE082FBF805C00C2C11F /* AudioStreaming */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB2EFE072FBF805C00C2C11F /* XCLocalSwiftPackageReference "Packages/AudioStreaming" */;
+			productName = AudioStreaming;
+		};
+		DBA4A77C2F9BE3C8008BC5A9 /* SwiftSonic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DBA4A77B2F9BE3C8008BC5A9 /* XCLocalSwiftPackageReference "Packages/SwiftSonic" */;
+			productName = SwiftSonic;
+		};
+		FB0010000000000000000002 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FB0010000000000000000003 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		FB0010000000000000000005 /* FirebasePerformance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FB0010000000000000000003 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebasePerformance;
+		};
+		FB0010000000000000000007 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FB0010000000000000000003 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		AC7C00000000000000000016 /* SwiftSonic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DBA4A77B2F9BE3C8008BC5A9 /* XCLocalSwiftPackageReference "Packages/SwiftSonic" */;
+			productName = SwiftSonic;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DBA4A7492F9BBFCB008BC5A9 /* Project object */;
+}

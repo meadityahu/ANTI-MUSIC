@@ -1,0 +1,144 @@
+{
+  "name": "ANTI MUSIC",
+  "identifier": "com.kyumin.music.luma.source",
+  "subtitle": "Your music, beautifully. A native player for the server you already own.",
+  "description": "ANTI MUSIC is a native iOS and iPadOS player for the music you already own — Navidrome, OpenSubsonic, and supported Jellyfin libraries.\n\nAdd this source once and each release candidate arrives as an update. Luma pairs line- and word-timed lyrics (with optional translation and an English-to-Korean pronunciation fallback) with artwork that moves to the music, and plays through a native engine built for AirPlay 2, gapless albums, and Crossfade.\n\nLuma is a client, not a music server or a streaming catalog: you sign in with your own server. Open source under MPL-2.0 and built on the Cassette project, with its own lyric engine written from scratch. Build 261227 is a pre-release; the stable 1.0 build is targeted for January 2027, first through GitHub and sideloading.",
+  "iconURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/Luma/Assets.xcassets/AppIcon.appiconset/luma-icon-1024.png",
+  "headerURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/source-header.png",
+  "website": "https://github.com/GimGyumin/Luma-Music",
+  "tintColor": "#007AFF",
+  "featuredApps": [
+    "com.kyumin.Music.Luma"
+  ],
+  "news": [
+    {
+      "title": "Luma Music 1.0 RC4 Preview",
+      "identifier": "luma-1-0-rc4",
+      "caption": "Lock screen covers load sooner, the Apple Watch app joins the source, and the lyric motion code is new.",
+      "date": "2026-12-18T04:00:00Z",
+      "tintColor": "#007AFF",
+      "url": "https://github.com/GimGyumin/Luma-Music/blob/main/docs/releases/v1.0.0-rc4.md",
+      "appID": "com.kyumin.Music.Luma",
+      "notify": false
+    },
+    {
+      "title": "The official AltStore & SideStore source is open",
+      "identifier": "altstore-source-launch",
+      "caption": "Add this source once and every Luma Music release arrives as a normal update.",
+      "date": "2026-11-30T05:00:00Z",
+      "tintColor": "#007AFF",
+      "url": "https://github.com/GimGyumin/Luma-Music#install",
+      "appID": "com.kyumin.Music.Luma",
+      "notify": false
+    },
+    {
+      "title": "Luma Music 1.0 RC3 is available",
+      "identifier": "luma-1-0-rc3",
+      "caption": "A redesigned artwork-first player, a Lyricify background that moves with the music, and word-timed lyrics.",
+      "date": "2026-11-22T17:21:20Z",
+      "tintColor": "#007AFF",
+      "url": "https://github.com/GimGyumin/Luma-Music/blob/main/docs/releases/v1.0.0-rc3.md",
+      "appID": "com.kyumin.Music.Luma",
+      "notify": false
+    }
+  ],
+  "apps": [
+    {
+      "name": "ANTI MUSIC",
+      "bundleIdentifier": "com.kyumin.Music.Luma",
+      "developerName": "Kyumin",
+      "subtitle": "Your music, beautifully.",
+      "localizedDescription": "Your music, beautifully.\n\nANTI MUSIC is a native, open-source player for the collection on your own server — Navidrome, OpenSubsonic, and supported Jellyfin libraries. It is built around the listening screen: TTML word-by-word lyrics with optional translation and an English-to-Korean pronunciation fallback, artwork that reacts to the music, and a player that keeps gapless albums intact.\n\n• Lyrics that move with the song — word-timed highlighting, adaptive scrolling, translation, and pronunciation where the data allows it.\n• Artwork that takes the stage — a background behind Now Playing and its lyrics that flows with the song and reacts to the bass, rendered on the GPU, plus motion artwork from Apple Music when you turn on lookup.\n• Playback that holds — AirPlay 2, gapless queues, Crossfade, lossless where the source and route allow it, ReplayGain, offline downloads, and queue controls.\n• Your library, everywhere — Siri, Shortcuts, Spotlight, widgets, Lock Screen controls, VoiceOver, Dynamic Type, and English/Korean localization.\n\nLuma is a client, not a music server and not a streaming catalog. You need your own compatible server to sign in; Luma provides no music of its own.\n\nPrivacy: server credentials stay in the system Keychain, there is no advertising SDK, and optional Crashlytics/Performance diagnostics are off by default. LRCLIB fallback, optional OpenAI translation, and optional metadata lookups can send the data described in the privacy guide.\n\nRequires iOS or iPadOS 18.6 or later. Build 261227 is a pre-release; the stable 1.0 build is targeted for January 2027 and will also ship through GitHub with sideloading. TestFlight is planned for later in 2027, and App Store availability is targeted for late 2027, subject to readiness and review.\n\nLinks: Website: https://gimgyumin.github.io/Luma-Music/ — GitHub: https://github.com/GimGyumin/Luma-Music — Release notes: https://github.com/GimGyumin/Luma-Music/blob/main/docs/releases/v1.0.0-rc4.md — Privacy & support: https://github.com/GimGyumin/Luma-Music/blob/main/docs/SUPPORT.md\n\nANTI MUSIC is developed from the Cassette project (MPL-2.0). Since RC4, its lyric engine is code written from scratch.",
+      "iconURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/Luma/Assets.xcassets/AppIcon.appiconset/luma-icon-1024.png",
+      "tintColor": "#007AFF",
+      "category": "entertainment",
+      "screenshots": [
+        {
+          "imageURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/now-playing.jpg",
+          "width": 552,
+          "height": 1200
+        },
+        {
+          "imageURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lyrics-translation.jpg",
+          "width": 552,
+          "height": 1200
+        },
+        {
+          "imageURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lyrics-pronunciation.jpg",
+          "width": 552,
+          "height": 1200
+        },
+        {
+          "imageURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/album-page-hopeless-romantic.jpg",
+          "width": 706,
+          "height": 1536
+        },
+        {
+          "imageURL": "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lock-screen-childhood.jpg",
+          "width": 706,
+          "height": 1536
+        }
+      ],
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/now-playing.jpg",
+        "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lyrics-translation.jpg",
+        "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lyrics-pronunciation.jpg",
+        "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/album-page-hopeless-romantic.jpg",
+        "https://raw.githubusercontent.com/GimGyumin/Luma-Music/main/assets/screenshots/lock-screen-childhood.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "261227",
+          "marketingVersion": "1.0 RC4",
+          "date": "2026-12-18T04:00:00Z",
+          "localizedDescription": "RC4 loads lock screen covers sooner, adds the Apple Watch app to the source (it is not in this IPA, because sideloading tools cannot sign it), replaces the AGPL-3.0 lyric port with code written from scratch, and keeps request URLs out of the public log. It also collects the new Replay, widget, Home, sharing and playback reliability work since the RC3 source snapshot. RC4 (build 261227), iOS/iPadOS 18.6 or later. This is a pre-release, not stable 1.0.",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc4/Luma-1.0-RC4.ipa",
+          "size": 16043440,
+          "minOSVersion": "18.6",
+          "sha256": "5db4fdea5ac57235be6a04f875249893f82f0b276ac2c6919ae99da5c07d7349"
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "261116",
+          "marketingVersion": "1.0 RC3",
+          "date": "2026-11-22T17:21:20Z",
+          "localizedDescription": "RC3 is the biggest update Luma has had: a redesigned, artwork-first player with a new Lyricify background that moves with the audio, word-timed lyrics with adaptive scrolling, and an English-to-Korean pronunciation fallback built on CMUdict. The library and iPad sidebar were refreshed, previously reported iPad UI issues were fixed, and playback, audio session, artwork caching, and library indexing work went in across the board. Build 261116, iOS/iPadOS 18.6 or later. This is a pre-release, not stable 1.0.",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc3/Luma-1.0-.RC3.ipa",
+          "size": 19103011,
+          "minOSVersion": "18.6",
+          "sha256": "5cb7c877b26f793137429b5968e9fcee6690e3af056744863afe4cbe9a84e5f5"
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1031",
+          "marketingVersion": "1.0 RC2",
+          "date": "2026-11-09T05:52:53Z",
+          "localizedDescription": "RC2 deepens Siri AI with 23 App Intents, 12 AI tools and 5 entities — searching by genre, year or format, queue, favorites, playlist, lyric and settings actions — and adds Recent and Recommendations widgets for four widget types in total. Personalized mixes now appear as they become available and Listen Again uses real listening activity; album and playlist navigation and startup coordination were reworked so lyric loading and listening-history sync no longer compete with the first audio. Streaming cache can now clean itself up by access history, age and free storage while downloads and the playing track stay protected, advanced settings were consolidated, and 15 contextual guides plus consent-based diagnostics were added. Build 1031, iOS/iPadOS 18.6 or later. Pre-release, not stable 1.0.",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc2/Luma.1.0.RC2.ipa",
+          "size": 12174253,
+          "minOSVersion": "18.6",
+          "sha256": "190ff05a15848ec33ae15238206534e20d6d515277a1de9e6dcbe89ad75f7e51"
+        },
+        {
+          "version": "1.0",
+          "buildVersion": "1029",
+          "marketingVersion": "1.0 RC1",
+          "date": "2026-10-31T05:59:16Z",
+          "localizedDescription": "RC1 is the first public release candidate of Luma Music: an artwork-focused, Apple Music-inspired interface with synchronized line- and word-level lyrics, optional lyric translation and pronunciation, gapless playback, lossless streaming, Crossfade and ReplayGain where the source supports them, offline downloads, search, library browsing, caching and network recovery, and Siri/Shortcuts actions, Spotlight, widgets and playback controls. It needs your own Navidrome, OpenSubsonic-compatible or supported Jellyfin server; no music catalog is included. Build 1029, iOS/iPadOS 18.6 or later. Pre-release, not stable 1.0.",
+          "downloadURL": "https://github.com/GimGyumin/Luma-Music/releases/download/v1.0.0-rc1/Luma-Music-1.0-RC1.ipa",
+          "size": 10428438,
+          "minOSVersion": "18.6",
+          "sha256": "f4f95aadbbadeadf519ad239f377f516708ff72010fe794b0b3ae1e0091b4230"
+        }
+      ],
+      "appPermissions": {
+        "privacy": {
+          "NSCameraUsageDescription": "Luma needs to access your camera to take pictures for playlist artworks",
+          "NSLocalNetworkUsageDescription": "Luma uses your local network only when you enable server discovery or connect to a local Navidrome/Jellyfin server.",
+          "NSPhotoLibraryUsageDescription": "Luma needs to access your library to upload pictures for playlists"
+        }
+      }
+    }
+  ]
+}
